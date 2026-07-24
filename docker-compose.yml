@@ -1,0 +1,21 @@
+services:
+  postgres:
+    build:
+      context: ./tools/tecconcursos/db
+    container_name: ia-prova-postgres
+    environment:
+      POSTGRES_DB: ia_prova
+      POSTGRES_USER: ia_prova
+      POSTGRES_PASSWORD: ia_prova
+    ports:
+      - "5432:5432"
+    volumes:
+      - ia-prova-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ia_prova -d ia_prova"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ia-prova-postgres-data:

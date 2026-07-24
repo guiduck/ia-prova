@@ -1,0 +1,40 @@
+{
+    "baseUrl":  "https://www.tecconcursos.com.br",
+    "filterPath":  "/questoes/filtrar",
+    "profileDir":  "../../.playwright/tecconcursos-profile",
+    "outputDir":  "D:/ia-prova-data/tecconcursos/filter-harvest",
+    "logDir":  "D:/ia-prova-logs/tecconcursos-filter-harvest",
+    "headless":  false,
+    "resume":  true,
+    "delayMs":  300,
+    "families":  [
+                     "Orgao e cargo",
+                     "Banca"
+                 ],
+    "secondaryFamilies":  [
+                              "Ano",
+                              "Area (Carreira)",
+                              "Escolaridade",
+                              "Formacao",
+                              "Regiao",
+                              "Enunciados",
+                              "Opcoes"
+                          ],
+    "searchTerms":  [
+                        "petrobras",
+                        "bacen",
+                        "banco",
+                        "pref boa",
+                        "analista",
+                        "sistemas operacionais",
+                        "cesgranrio",
+                        "cespe"
+                    ],
+    "bounds":  {
+                   "maxTerms":  8,
+                   "maxNodesPerFamilyTerm":  100,
+                   "maxDepth":  3,
+                   "totalNodeLimit":  500,
+                   "maxScrollRounds":  30
+               }
+}

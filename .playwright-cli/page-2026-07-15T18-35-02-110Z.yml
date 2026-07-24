@@ -1,0 +1,13 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: Bootstrap admin
+    - heading "Entrar no IA Prova" [level=1] [ref=e5]
+    - paragraph [ref=e6]: "Use o email e o token configurados no `.env` para acessar o laboratorio admin enquanto a auth real nao entra."
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - text: Email
+        - textbox "Email" [ref=e9]: admin@ia-prova.local
+      - generic [ref=e10]:
+        - text: Token admin
+        - textbox "Token admin" [ref=e11]
+      - button "Entrar" [ref=e12] [cursor=pointer]

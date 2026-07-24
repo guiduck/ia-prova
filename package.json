@@ -1,0 +1,33 @@
+{
+  "name": "ia-prova",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "worker": "tsx src/workers/runner.ts",
+    "worker:noop": "tsx src/workers/runner.ts noop",
+    "questions:rich-import": "tsx src/workers/runner.ts question_import_bulk --input data/questions-json --source-name TecConcursos --source-type user_export --license-status permitted --force --progress-every 25",
+    "questions:hydrate-assets": "tsx src/workers/runner.ts question_assets_hydrate --input data/questions-json --source-name TecConcursos --progress-every 25",
+    "questions:audit-images": "node tools/tecconcursos/src/audit-question-image-associations.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "prisma": "^6.16.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3"
+  }
+}

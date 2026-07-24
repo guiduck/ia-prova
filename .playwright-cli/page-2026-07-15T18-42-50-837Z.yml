@@ -1,0 +1,123 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - complementary [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - link "IA Prova" [ref=f4e5] [cursor=pointer]:
+          - /url: /plans
+          - generic [ref=f4e6]: IA
+          - generic [ref=f4e7]: IA Prova Lab
+        - button "Recolher menu" [ref=f4e8] [cursor=pointer]: <
+      - navigation "Navegacao do laboratorio" [ref=f4e9]:
+        - link "Plano de Estudos" [ref=f4e10] [cursor=pointer]:
+          - /url: /plans
+          - generic [ref=f4e11]: ✦
+        - link "Cadernos de Estudo" [ref=f4e13] [cursor=pointer]:
+          - /url: /cadernos
+          - generic [ref=f4e14]: ▤
+        - link "Simulados" [ref=f4e16] [cursor=pointer]:
+          - /url: /simulados
+          - generic [ref=f4e17]: ◫
+        - link "Admin" [ref=f4e19] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f4e20]: ◇
+      - generic [ref=f4e22]:
+        - generic [ref=f4e23]: A
+        - generic [ref=f4e24]:
+          - strong [ref=f4e25]: admin@ia-prova.local
+          - generic [ref=f4e26]: Operador do lab
+    - main [ref=f4e330]:
+      - generic [ref=f4e331]:
+        - link "Voltar para cadernos" [ref=f4e332] [cursor=pointer]:
+          - /url: /cadernos
+        - link "Ver planos" [ref=f4e333] [cursor=pointer]:
+          - /url: /plans
+      - generic [ref=f4e334]: Caderno
+      - 'heading "TI - Sistemas Operacionais: Fundamentos, Arquitetura e Chamadas de Sistema" [level=1] [ref=f4e335]'
+      - paragraph [ref=f4e336]: Caderno didático de TI para PETROBRAS/CESGRANRIO sobre fundamentos, arquitetura em camadas, modos de execução e chamadas de sistema. Contém teoria com exemplos antes das questões, duas questões aprovadas reutilizadas e uma questão suplementar para a lacuna de proteção usuário-núcleo.
+      - generic [ref=f4e337]:
+        - link "Teoria" [ref=f4e338] [cursor=pointer]:
+          - /url: /cadernos/8daa0780-77d5-4091-b4e4-a3a38c690665?view=teoria
+        - link "Pratica" [ref=f4e339] [cursor=pointer]:
+          - /url: /cadernos/8daa0780-77d5-4091-b4e4-a3a38c690665?view=pratica
+      - generic [ref=f4e340]:
+        - complementary "Estrutura do caderno" [ref=f4e341]:
+          - heading "Pastas" [level=2] [ref=f4e342]
+          - list [ref=f4e343]:
+            - listitem [ref=f4e344]:
+              - link "Materia 1 Fundamentos e arquitetura em camadas 1 questoes" [ref=f4e345] [cursor=pointer]:
+                - /url: "#secao-25dac73a-add5-4ec0-af06-f8be2da7fdad"
+                - generic [ref=f4e346]: Materia 1
+                - strong [ref=f4e347]: Fundamentos e arquitetura em camadas
+                - generic [ref=f4e348]: 1 questoes
+            - listitem [ref=f4e349]:
+              - link "Materia 2 Modos de execução e proteção do núcleo 1 questoes" [ref=f4e350] [cursor=pointer]:
+                - /url: "#secao-646191de-3815-47d0-8c56-d8678c0465f2"
+                - generic [ref=f4e351]: Materia 2
+                - strong [ref=f4e352]: Modos de execução e proteção do núcleo
+                - generic [ref=f4e353]: 1 questoes
+            - listitem [ref=f4e354]:
+              - 'link "Materia 3 Chamadas de sistema: interface entre aplicações e núcleo 1 questoes" [ref=f4e355] [cursor=pointer]':
+                - /url: "#secao-29d91898-5778-4617-85b4-7a16d26d3282"
+                - generic [ref=f4e356]: Materia 3
+                - strong [ref=f4e357]: "Chamadas de sistema: interface entre aplicações e núcleo"
+                - generic [ref=f4e358]: 1 questoes
+        - generic [ref=f4e360]:
+          - generic [ref=f4e361]:
+            - generic [ref=f4e362]:
+              - generic [ref=f4e363]: secao 1
+              - generic [ref=f4e364]: 1 questoes relacionadas
+            - heading "Fundamentos e arquitetura em camadas" [level=2] [ref=f4e365]
+            - paragraph [ref=f4e366]: Reconhecer o papel do sistema operacional como gerenciador de recursos e compreender como a arquitetura em camadas favorece organização, isolamento e manutenção.
+            - paragraph [ref=f4e367]:
+              - strong [ref=f4e368]: "Por que vem aqui:"
+              - text: Seção inicial; apresenta a função mediadora do sistema operacional e a ideia de organização interna antes do estudo da fronteira usuário-núcleo.
+            - article [ref=f4e369]:
+              - heading "Teoria" [level=3] [ref=f4e370]
+              - paragraph [ref=f4e371]: "Um sistema operacional (SO) é o software que intermedeia a relação entre programas e hardware. Ele administra recursos como processador, memória e dispositivos, além de oferecer abstrações que simplificam o uso da máquina pelos programas. A arquitetura do SO define como seus componentes são organizados. No modelo em camadas, o sistema é dividido em níveis: cada camada utiliza os serviços da camada inferior e disponibiliza serviços à camada superior. As camadas mais próximas do hardware tratam operações de baixo nível; as mais externas se aproximam dos serviços usados por aplicações e usuários. Exemplo: uma aplicação solicita a gravação de um arquivo; camadas superiores podem tratar a solicitação de forma abstrata, enquanto camadas internas realizam operações de baixo nível necessárias para que o hardware execute a ação. Essa separação facilita manutenção, testes e depuração, pois reduz o acoplamento entre responsabilidades. Atenção: camadas não são, por si, um novo nível entre hardware e sistema operacional; elas são uma forma de estruturar o próprio SO."
+              - generic [ref=f4e372]:
+                - heading "Exemplos para fixar" [level=4] [ref=f4e373]
+                - list [ref=f4e374]:
+                  - listitem [ref=f4e375]: Separar a lógica de alto nível de um serviço das rotinas que interagem diretamente com o hardware.
+                  - listitem [ref=f4e376]: Alterar uma implementação interna de uma camada preservando, quando possível, a interface oferecida à camada superior.
+            - link "Ver questoes desta secao" [ref=f4e378] [cursor=pointer]:
+              - /url: /cadernos/8daa0780-77d5-4091-b4e4-a3a38c690665?view=pratica#secao-25dac73a-add5-4ec0-af06-f8be2da7fdad
+          - generic [ref=f4e379]:
+            - generic [ref=f4e380]:
+              - generic [ref=f4e381]: secao 2
+              - generic [ref=f4e382]: 1 questoes relacionadas
+            - heading "Modos de execução e proteção do núcleo" [level=2] [ref=f4e383]
+            - paragraph [ref=f4e384]: Distinguir modo usuário de modo núcleo e identificar por que operações privilegiadas precisam passar por um mecanismo controlado pelo sistema operacional.
+            - paragraph [ref=f4e385]:
+              - strong [ref=f4e386]: "Por que vem aqui:"
+              - text: Requer a noção de que o SO contém componentes internos e oferece serviços às aplicações. Prepara o entendimento operacional das chamadas de sistema.
+            - article [ref=f4e387]:
+              - heading "Teoria" [level=3] [ref=f4e388]
+              - paragraph [ref=f4e389]: "Processadores modernos normalmente oferecem níveis de privilégio. De forma simplificada, distinguem-se o modo usuário e o modo núcleo (ou modo supervisor). Aplicações comuns executam em modo usuário, com restrições de acesso; o núcleo do SO executa em modo privilegiado, podendo realizar operações sensíveis sobre recursos da máquina. A separação reduz riscos: um programa comum não deve poder alterar diretamente configurações críticas, executar instruções privilegiadas ou controlar recursos protegidos sem mediação. Quando uma aplicação necessita de um serviço do SO, ela utiliza uma chamada de sistema. O processador realiza uma transição controlada para o núcleo, que verifica parâmetros e permissões, executa ou coordena o serviço e devolve um resultado à aplicação. Exemplo: para criar um processo, um programa não manipula diretamente as estruturas internas do kernel. Ele invoca o serviço apropriado; o núcleo decide se a solicitação é válida, cria as estruturas necessárias e retorna o resultado. Esse mecanismo combina funcionalidade, isolamento e proteção."
+              - generic [ref=f4e390]:
+                - heading "Exemplos para fixar" [level=4] [ref=f4e391]
+                - list [ref=f4e392]:
+                  - listitem [ref=f4e393]: Um editor de texto solicita ao SO a criação de um novo processo para executar uma ferramenta auxiliar.
+                  - listitem [ref=f4e394]: Uma aplicação pede acesso a um recurso protegido; o núcleo valida a solicitação antes de efetivar a operação.
+            - link "Ver questoes desta secao" [ref=f4e396] [cursor=pointer]:
+              - /url: /cadernos/8daa0780-77d5-4091-b4e4-a3a38c690665?view=pratica#secao-646191de-3815-47d0-8c56-d8678c0465f2
+          - generic [ref=f4e397]:
+            - generic [ref=f4e398]:
+              - generic [ref=f4e399]: secao 3
+              - generic [ref=f4e400]: 1 questoes relacionadas
+            - 'heading "Chamadas de sistema: interface entre aplicações e núcleo" [level=2] [ref=f4e401]'
+            - paragraph [ref=f4e402]: Compreender a chamada de sistema como porta de entrada controlada para serviços do núcleo e diferenciá-la de uma chamada comum de função.
+            - paragraph [ref=f4e403]:
+              - strong [ref=f4e404]: "Por que vem aqui:"
+              - text: Baseia-se na distinção entre aplicação em modo usuário e núcleo em modo privilegiado para detalhar a chamada de sistema como interface de serviços.
+            - article [ref=f4e405]:
+              - heading "Teoria" [level=3] [ref=f4e406]
+              - paragraph [ref=f4e407]: "Uma chamada de sistema (system call) é a interface formal por meio da qual um programa solicita ao núcleo um serviço que não deve ser executado diretamente em modo usuário. Ela não é apenas uma chamada de função comum: envolve uma passagem controlada da execução para o kernel e, em geral, uma troca temporária de nível de privilégio. As chamadas de sistema formam uma interface entre aplicações e o SO. Elas podem solicitar serviços relacionados à execução de programas, comunicação entre processos, acesso a recursos protegidos e outras operações oferecidas pelo núcleo. A aplicação fornece parâmetros; o kernel os interpreta, verifica condições de segurança e disponibilidade, realiza a operação ou registra uma falha e retorna um resultado. Exemplo conceitual: uma aplicação pede ao SO a criação de um novo processo. A solicitação atravessa a interface de chamada de sistema, o núcleo cria e inicializa as estruturas necessárias e então informa à aplicação o resultado da operação. A aplicação não precisa — e não deve — manipular diretamente estruturas internas do kernel."
+              - generic [ref=f4e408]:
+                - heading "Exemplos para fixar" [level=4] [ref=f4e409]
+                - list [ref=f4e410]:
+                  - listitem [ref=f4e411]: Solicitar ao núcleo a criação de um processo por meio da interface de serviços do sistema.
+                  - listitem [ref=f4e412]: Receber um código de retorno indicando sucesso, falha ou condição que requer tratamento pela aplicação.
+            - link "Ver questoes desta secao" [ref=f4e414] [cursor=pointer]:
+              - /url: /cadernos/8daa0780-77d5-4091-b4e4-a3a38c690665?view=pratica#secao-29d91898-5778-4617-85b4-7a16d26d3282
+  - button "Open Next.js Dev Tools" [ref=f4e322] [cursor=pointer]
+  - alert [ref=f4e326]

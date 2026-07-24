@@ -21,10 +21,17 @@ Replace these placeholders for each project:
 Default product workflow:
 
 1. develop idea and initial documentation in `docs/`
-2. create a navigable prototype from docs and `references/lovable-template/`
-3. use the prototype as frontend/reference model for the scalable application
+2. maintain the Lovable prototype reference in `references/ia-provado/`
+3. use `references/ia-provado/` as the mandatory frontend/reference model for the scalable application
 4. specify, plan, task, and implement through Spec Kit
 5. keep handoff, roadmap, and next spec prompt current after each implementation
+
+
+## Mandatory Prototype Reference
+
+The Lovable prototype in `references/ia-provado/` is the canonical navigable frontend reference for this project. New agents must treat it as the concrete source for IA Prova student/admin flows, especially Dashboard, Plano de Estudos, Cadernos de Estudo, Simulados, Revisao, Anki, Estatisticas, Creditos, Perfil, and Admin.
+
+When a task touches frontend UX, navigation, screen structure, copy hierarchy, or student workflow, inspect `docs/reference-ui.md` and the relevant files under `references/ia-provado/` before deciding the production behavior. Do not interpret "Lovable-style" as a generic visual style; it means alignment with this local prototype unless the user explicitly changes the product direction.
 
 ## Spec Kit Workflow
 
@@ -80,6 +87,28 @@ Do not load optional skills unnecessarily for unrelated backend, worker, scraper
 - Prefer additive changes and established project patterns over new abstractions.
 - Keep implementation aligned with `docs/roadmap.md` and `docs/handoff.md`.
 - Do not store secrets in source files; use environment-specific configuration.
+- In the Next.js app, route/page authentication redirects must be implemented in `middleware.ts`
+  (or the current Next.js equivalent if the framework renames it), not ad hoc inside individual pages.
+- Any potentially large listing must use explicit pagination with total count, current page, page size,
+  and stable ordering. Silent limits are allowed only as internal safety guards, never as the main UX.
+  Admin pages must not run broad scans or aggregations over million-row tables during initial render;
+  use indexed queries, materialized/helper tables, background refresh jobs, and paginated APIs.
+- Frontend routes must keep explicit public/private boundaries. Public routes should be registered in
+  a shared route list; private routes should be registered separately; redirects for auth must remain
+  centralized in middleware.
+- Non-trivial reusable UI components should use PascalCase component folders with `index.tsx`,
+  separated reusable `constants.ts` and `types.ts`, and local `skeleton.tsx`/`error.tsx` surfaces where
+  applicable. Prefer composition patterns and mounted defaults for common app usage.
+- Keep page JSX short by extracting page-specific repeated UI into local `_components` folders. Shared
+  presentation helpers belong in `src/utils/formatters`; shared non-domain validators belong in
+  `src/utils/validators`; business rules belong in `src/domain` or an explicit domain/application
+  boundary.
+- Prefer readable conditional structure: avoid JSX ternaries in touched code when named booleans plus
+  `&&` branches or extracted components are clearer; flatten nested `if` guards into compound
+  conditions when behavior stays equivalent.
+- Application, worker, import, API, and frontend-adjacent logs must go through a shared logger. In
+  development it may use normal console output; in production it must not emit console logs by default
+  and must keep a placeholder boundary for future Datadog/Sentry integration.
 - Update docs, tests, migrations, contracts, and operational notes when the change affects them.
 - At the end of every implementation, update all affected documentation plus `docs/handoff.md` and
   `docs/roadmap.md`, and prepare the next Spec Kit `/speckit-specify` prompt in

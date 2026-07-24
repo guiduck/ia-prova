@@ -1,0 +1,133 @@
+- generic [ref=f5e2]:
+  - complementary [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - link "IA Prova" [ref=f5e5] [cursor=pointer]:
+        - /url: /plans
+        - generic [ref=f5e6]: IA
+        - generic [ref=f5e7]: IA Prova Lab
+      - button "Recolher menu" [ref=f5e8] [cursor=pointer]: <
+    - navigation "Navegacao do laboratorio" [ref=f5e9]:
+      - link "Plano de Estudos" [ref=f5e10] [cursor=pointer]:
+        - /url: /plans
+        - generic [ref=f5e11]: ✦
+      - link "Cadernos de Estudo" [ref=f5e13] [cursor=pointer]:
+        - /url: /cadernos
+        - generic [ref=f5e14]: ▤
+      - link "Simulados" [ref=f5e16] [cursor=pointer]:
+        - /url: /simulados
+        - generic [ref=f5e17]: ◫
+      - link "Admin" [ref=f5e19] [cursor=pointer]:
+        - /url: /admin
+        - generic [ref=f5e20]: ◇
+    - generic [ref=f5e22]:
+      - generic [ref=f5e23]: A
+      - generic [ref=f5e24]:
+        - strong [ref=f5e25]: admin@ia-prova.local
+        - generic [ref=f5e26]: Operador do lab
+  - main [ref=f5e28]:
+    - generic [ref=f5e29]: Laboratorio de IA
+    - heading "Testes de cadernos" [level=1] [ref=f5e30]
+    - paragraph [ref=f5e31]: Valide teoria, selecao de questoes e respostas geradas. Esta listagem ainda nao e a biblioteca final do aluno.
+    - link "Voltar para planos" [ref=f5e32] [cursor=pointer]:
+      - /url: /plans
+    - generic [ref=f5e33]:
+      - article [ref=f5e34]:
+        - generic [ref=f5e35]:
+          - generic [ref=f5e36]: mixed
+          - generic [ref=f5e37]: 3 secoes
+          - generic [ref=f5e38]: Sem respostas
+          - generic [ref=f5e39]: modelo real
+        - 'heading "TI - Sistemas Operacionais: Fundamentos, Arquitetura e Chamadas de Sistema" [level=2] [ref=f5e40]'
+        - paragraph [ref=f5e41]: Caderno didático de TI para PETROBRAS/CESGRANRIO sobre fundamentos, arquitetura em camadas, modos de execução e chamadas de sistema. Contém teoria com exemplos antes das questões, duas questões aprovadas reutilizadas e uma questão suplementar para a lacuna de proteção usuário-núcleo.
+        - link "Abrir caderno" [ref=f5e42] [cursor=pointer]:
+          - /url: /cadernos/8daa0780-77d5-4091-b4e4-a3a38c690665
+        - generic [ref=f5e43]:
+          - strong [ref=f5e44]: 1. Fundamentos e arquitetura em camadas
+          - paragraph [ref=f5e45]: Reconhecer o papel do sistema operacional como gerenciador de recursos e compreender como a arquitetura em camadas favorece organização, isolamento e manutenção.
+          - paragraph [ref=f5e46]: "Um sistema operacional (SO) é o software que intermedeia a relação entre programas e hardware. Ele administra recursos como processador, memória e dispositivos, além de oferecer abstrações que simplificam o uso da máquina pelos programas. A arquitetura do SO define como seus componentes são organizados. No modelo em camadas, o sistema é dividido em níveis: cada camada utiliza os serviços da camada inferior e disponibiliza serviços à camada superior. As camadas mais próximas do hardware tratam operações de baixo nível; as mais externas se aproximam dos serviços usados por aplicações e usuários. Exemplo: uma aplicação solicita a gravação de um arquivo; camadas superiores podem tratar a solicitação de forma abstrata, enquanto camadas internas realizam operações de baixo nível necessárias para que o hardware execute a ação. Essa separação facilita manutenção, testes e depuração, pois reduz o acoplamento entre responsabilidades. Atenção: camadas não são, por si, um novo nível entre hardware e sistema operacional; elas são uma forma de estruturar o próprio SO."
+          - generic [ref=f5e47]: "Questoes vinculadas: 1"
+        - generic [ref=f5e48]:
+          - strong [ref=f5e49]: 2. Modos de execução e proteção do núcleo
+          - paragraph [ref=f5e50]: Distinguir modo usuário de modo núcleo e identificar por que operações privilegiadas precisam passar por um mecanismo controlado pelo sistema operacional.
+          - paragraph [ref=f5e51]: "Processadores modernos normalmente oferecem níveis de privilégio. De forma simplificada, distinguem-se o modo usuário e o modo núcleo (ou modo supervisor). Aplicações comuns executam em modo usuário, com restrições de acesso; o núcleo do SO executa em modo privilegiado, podendo realizar operações sensíveis sobre recursos da máquina. A separação reduz riscos: um programa comum não deve poder alterar diretamente configurações críticas, executar instruções privilegiadas ou controlar recursos protegidos sem mediação. Quando uma aplicação necessita de um serviço do SO, ela utiliza uma chamada de sistema. O processador realiza uma transição controlada para o núcleo, que verifica parâmetros e permissões, executa ou coordena o serviço e devolve um resultado à aplicação. Exemplo: para criar um processo, um programa não manipula diretamente as estruturas internas do kernel. Ele invoca o serviço apropriado; o núcleo decide se a solicitação é válida, cria as estruturas necessárias e retorna o resultado. Esse mecanismo combina funcionalidade, isolamento e proteção."
+          - generic [ref=f5e52]: "Questoes vinculadas: 1"
+        - generic [ref=f5e53]:
+          - strong [ref=f5e54]: "3. Chamadas de sistema: interface entre aplicações e núcleo"
+          - paragraph [ref=f5e55]: Compreender a chamada de sistema como porta de entrada controlada para serviços do núcleo e diferenciá-la de uma chamada comum de função.
+          - paragraph [ref=f5e56]: "Uma chamada de sistema (system call) é a interface formal por meio da qual um programa solicita ao núcleo um serviço que não deve ser executado diretamente em modo usuário. Ela não é apenas uma chamada de função comum: envolve uma passagem controlada da execução para o kernel e, em geral, uma troca temporária de nível de privilégio. As chamadas de sistema formam uma interface entre aplicações e o SO. Elas podem solicitar serviços relacionados à execução de programas, comunicação entre processos, acesso a recursos protegidos e outras operações oferecidas pelo núcleo. A aplicação fornece parâmetros; o kernel os interpreta, verifica condições de segurança e disponibilidade, realiza a operação ou registra uma falha e retorna um resultado. Exemplo conceitual: uma aplicação pede ao SO a criação de um novo processo. A solicitação atravessa a interface de chamada de sistema, o núcleo cria e inicializa as estruturas necessárias e então informa à aplicação o resultado da operação. A aplicação não precisa — e não deve — manipular diretamente estruturas internas do kernel."
+          - generic [ref=f5e57]: "Questoes vinculadas: 1"
+      - article [ref=f5e58]:
+        - generic [ref=f5e59]:
+          - generic [ref=f5e60]: mixed
+          - generic [ref=f5e61]: 1 secoes
+          - generic [ref=f5e62]: Acertos 100%
+          - generic [ref=f5e63]: mock
+        - heading "Caderno Principios constitucionais" [level=2] [ref=f5e64]
+        - paragraph [ref=f5e65]: Caderno mockado com teoria curta antes das questoes.
+        - link "Abrir caderno" [ref=f5e66] [cursor=pointer]:
+          - /url: /cadernos/5c1d3511-9a27-47e9-8b25-ceb5b621856e
+        - generic [ref=f5e67]:
+          - strong [ref=f5e68]: 1. Base teorica
+          - paragraph [ref=f5e69]: Entender a ideia antes de resolver questoes.
+          - paragraph [ref=f5e70]: Leia a regra geral, veja um exemplo simples e so depois resolva questoes. A teoria aqui e curta de proposito.
+          - generic [ref=f5e71]: "Questoes vinculadas: 1"
+      - article [ref=f5e72]:
+        - generic [ref=f5e73]:
+          - generic [ref=f5e74]: mixed
+          - generic [ref=f5e75]: 1 secoes
+          - generic [ref=f5e76]: Acertos 100%
+          - generic [ref=f5e77]: mock
+        - heading "Caderno Principios constitucionais" [level=2] [ref=f5e78]
+        - paragraph [ref=f5e79]: Caderno mockado com teoria curta antes das questoes.
+        - link "Abrir caderno" [ref=f5e80] [cursor=pointer]:
+          - /url: /cadernos/b583ecb0-9441-4483-a1f9-b4f97661d837
+        - generic [ref=f5e81]:
+          - strong [ref=f5e82]: 1. Base teorica
+          - paragraph [ref=f5e83]: Entender a ideia antes de resolver questoes.
+          - paragraph [ref=f5e84]: Leia a regra geral, veja um exemplo simples e so depois resolva questoes. A teoria aqui e curta de proposito.
+          - generic [ref=f5e85]: "Questoes vinculadas: 1"
+      - article [ref=f5e86]:
+        - generic [ref=f5e87]:
+          - generic [ref=f5e88]: mixed
+          - generic [ref=f5e89]: 1 secoes
+          - generic [ref=f5e90]: Sem respostas
+          - generic [ref=f5e91]: mock
+        - heading "Caderno 2 - Direito Administrativo" [level=2] [ref=f5e92]
+        - paragraph [ref=f5e93]: Caderno gerado a partir do plano para estudar Direito Administrativo no contexto INSS / banca nao informada sem antecipar materias futuras.
+        - link "Abrir caderno" [ref=f5e94] [cursor=pointer]:
+          - /url: /cadernos/67673c35-48ae-4187-8645-584218363d6a
+        - generic [ref=f5e95]:
+          - strong [ref=f5e96]: 1. Fundamentos de Direito Administrativo
+          - paragraph [ref=f5e97]: Construir a base de Direito Administrativo antes de resolver questoes mais amplas.
+          - paragraph [ref=f5e98]: Direito Administrativo deve ser estudada como uma etapa da trilha para INSS / banca nao informada, nao como um saco de questoes aleatorias. Neste ponto, o aluno revisa conceitos essenciais, identifica palavras-chave e resolve exercicios que pertencem a esta materia. Materias ainda nao estudadas ficam fora para evitar cobranca prematura.
+          - generic [ref=f5e99]: "Questoes vinculadas: 2"
+      - article [ref=f5e100]:
+        - generic [ref=f5e101]:
+          - generic [ref=f5e102]: mixed
+          - generic [ref=f5e103]: 1 secoes
+          - generic [ref=f5e104]: Sem respostas
+          - generic [ref=f5e105]: mock
+        - heading "Caderno 1 - Direito Constitucional" [level=2] [ref=f5e106]
+        - paragraph [ref=f5e107]: Caderno gerado a partir do plano para estudar Direito Constitucional no contexto INSS / banca nao informada sem antecipar materias futuras.
+        - link "Abrir caderno" [ref=f5e108] [cursor=pointer]:
+          - /url: /cadernos/69c67fb5-3cc4-4a08-838d-caa460082197
+        - generic [ref=f5e109]:
+          - strong [ref=f5e110]: 1. Fundamentos de Direito Constitucional
+          - paragraph [ref=f5e111]: Construir a base de Direito Constitucional antes de resolver questoes mais amplas.
+          - paragraph [ref=f5e112]: Direito Constitucional deve ser estudada como uma etapa da trilha para INSS / banca nao informada, nao como um saco de questoes aleatorias. Neste ponto, o aluno revisa conceitos essenciais, identifica palavras-chave e resolve exercicios que pertencem a esta materia. Materias ainda nao estudadas ficam fora para evitar cobranca prematura.
+          - generic [ref=f5e113]: "Questoes vinculadas: 2"
+      - article [ref=f5e114]:
+        - generic [ref=f5e115]:
+          - generic [ref=f5e116]: mixed
+          - generic [ref=f5e117]: 1 secoes
+          - generic [ref=f5e118]: Sem respostas
+          - generic [ref=f5e119]: mock
+        - heading "Caderno Principios constitucionais" [level=2] [ref=f5e120]
+        - paragraph [ref=f5e121]: Caderno mockado com teoria curta antes das questoes.
+        - link "Abrir caderno" [ref=f5e122] [cursor=pointer]:
+          - /url: /cadernos/b6528069-7da4-4489-b0b5-aee9b64644b6
+        - generic [ref=f5e123]:
+          - strong [ref=f5e124]: 1. Base teorica
+          - paragraph [ref=f5e125]: Entender a ideia antes de resolver questoes.
+          - paragraph [ref=f5e126]: Leia a regra geral, veja um exemplo simples e so depois resolva questoes. A teoria aqui e curta de proposito.
+          - generic [ref=f5e127]: "Questoes vinculadas: 1"

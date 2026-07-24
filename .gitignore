@@ -1,0 +1,21 @@
+node_modules/
+.next/
+tsconfig.tsbuildinfo
+
+# Local Playwright/browser state
+.playwright/
+
+# Local generated/imported data
+data/
+
+# Local tool configuration with account-specific choices
+tools/tecconcursos/config.local.json
+
+# npm logs
+npm-debug.log*
+logs/
+
+# Local secrets
+.env
+.env.local
+.env.*.local

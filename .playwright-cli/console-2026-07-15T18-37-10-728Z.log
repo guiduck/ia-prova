@@ -1,0 +1,103 @@
+[     995ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:196
+[    2218ms] [LOG] [Fast Refresh] done in 1224ms @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/dev/report-hmr-latency.js:13
+[    6837ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:25630
+[    7302ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/plans" tree={[...]} cacheNode={{lazyData:null, ...}} segmentPath={[...]}>
+                <SegmentViewNode type="page" pagePath="(private)/...">
+                  <SegmentTrieNode>
+                  <PlansPage>
+                    <main className="content">
+                      <span>
+                      <h1>
+                      <p>
+                      <div>
+                      <PlanSetupForm>
+                        <section className="plan-setup...">
+                          <div>
+                          <form action={function createStudentStudyPlanAction} className="plan-setup...">
+                            <div className="plan-conte...">
+                              <ContestFields>
+                                <fieldset className="contest-pr...">
+                                  <legend>
+                                  <label>
+                                  <input>
+                                  <datalist>
+                                  <label>
+                                  <div className="facet-inpu...">
+                                    <input>
+                                    <datalist>
+                                    <button
+                                      aria-label="Buscar banca do concurso da prioridade 1"
+                                      className="icon-button"
+                                      formAction={function discoverBancaAction}
+                                      formNoValidate={true}
++                                     name="priority"
+-                                     name="$ACTION_ID_40d9f42bbc20a5b216ed563002a7a6232c929096cc"
+                                      title="Buscar banca no contexto cadastrado"
+                                      type="submit"
+                                      value={1}
+                                    >
+                              <ContestFields>
+                                <fieldset className="contest-pr...">
+                                  <legend>
+                                  <label>
+                                  <input>
+                                  <datalist>
+                                  <label>
+                                  <div className="facet-inpu...">
+                                    <input>
+                                    <datalist>
+                                    <button
+                                      aria-label="Buscar banca do concurso da prioridade 2"
+                                      className="icon-button"
+                                      formAction={function discoverBancaAction}
+                                      formNoValidate={true}
++                                     name="priority"
+-                                     name="$ACTION_ID_40d9f42bbc20a5b216ed563002a7a6232c929096cc"
+                                      title="Buscar banca no contexto cadastrado"
+                                      type="submit"
+                                      value={2}
+                                    >
+                              <ContestFields>
+                                <fieldset className="contest-pr...">
+                                  <legend>
+                                  <label>
+                                  <input>
+                                  <datalist>
+                                  <label>
+                                  <div className="facet-inpu...">
+                                    <input>
+                                    <datalist>
+                                    <button
+                                      aria-label="Buscar banca do concurso da prioridade 3"
+                                      className="icon-button"
+                                      formAction={function discoverBancaAction}
+                                      formNoValidate={true}
++                                     name="priority"
+-                                     name="$ACTION_ID_40d9f42bbc20a5b216ed563002a7a6232c929096cc"
+                                      title="Buscar banca no contexto cadastrado"
+                                      type="submit"
+                                      value={3}
+                                    >
+                            ...
+                      ...
+                ...
+              ...
+ @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/next-devtools/userspace/app/errors/intercept-console-error.js:56

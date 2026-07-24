@@ -1,34 +1,77 @@
-# Project Constitution
+# IA Prova Constitution
 
-## Principles
+## Core Principles
 
-### I. Documentation-First Direction
+### I. Product Direction Lives In Docs
 
-Product direction starts in `docs/`. Specs, plans, tasks, and implementation must preserve documented
-decisions or explicitly update them.
+`README.md` and `docs/` are the source of product truth. Specs, plans, tasks, and implementation must
+preserve documented decisions or update the affected docs in the same change.
 
-### II. Prototype Before Scalable UI
+### II. TypeScript Production Stack
 
-Navigable prototypes are requirement-discovery artifacts. They guide UX, data, and workflows, but
-production implementation must follow the project architecture and quality bar.
+The production app must use Next.js full-stack with React and TypeScript for UI, authenticated app
+flows, server-side APIs, dashboards, and the question player. PostgreSQL is the authoritative database.
+Prisma is the preferred ORM unless a spec explicitly justifies Drizzle or raw SQL for a bounded case.
 
-### III. Spec Kit Traceability
+### III. Postgres-Backed RAG Before Model Training
 
-Feature work should move through Spec Kit artifacts in `specs/` when scope is significant. Generated
-artifacts must remain aligned with `README.md`, `docs/`, and this constitution.
+The default AI architecture is retrieval-augmented generation, not fine-tuning. Question banks,
+theory snippets, explanations, edital metadata, and performance signals must be stored, validated,
+indexed, and retrieved by topic/concurso/banca/difficulty before model calls. `pgvector` in PostgreSQL
+is the initial vector store so embeddings and relational data can stay close together.
 
-### IV. Compatibility By Default
+For large subjects, the system may index every relevant question in the same topic or subtopic,
+including candidate corpora from roughly 500 to 30000 questions. Generation prompts must receive a
+curated retrieval subset that fits model context, not the entire corpus.
 
-Prefer additive changes and established project patterns. Breaking API, schema, or workflow changes
-require explicit approval.
+### IV. AI Outputs Are Application Data, Not Authority
 
-### V. Documentation Closeout
+AI may generate plans, routes, questions, explanations, tags, and theoretical summaries, but every
+output must be returned as structured data, validated with schemas such as Zod, checked against domain
+rules, cost-logged, and persisted only by application services. AI must not query or mutate the
+database directly on behalf of a user.
 
-Every implementation must update affected docs plus `docs/handoff.md`, `docs/roadmap.md`, and
-`docs/next-spec-prompt.md` before it is reported complete.
+### V. Workers Own Long-Running Work
+
+Long-running or retryable work must run outside normal user requests. Ingestion, parsing, embeddings,
+classification, bulk generation, monthly simulations, notifications, and route recalculation jobs
+belong in TypeScript workers or queues with observable status, retries, idempotency, and audit logs.
+
+### VI. Reuse Before Regeneration
+
+The platform should first reuse suitable existing questions, explanations, embeddings, and generated
+assets before spending credits on new model calls. User-specific novelty is tracked separately from
+global uniqueness: a question can be reused across students while still being new for a particular
+student.
+
+### VII. Prototype Guides UX, Not Architecture
+
+`references/ia-provado` remains the navigable UI/domain reference. Its Supabase, Deno Edge Function,
+mock auth, and mixed mock/real data choices are not production requirements. Production must follow
+this constitution, the project docs, and explicit Spec Kit artifacts.
+
+### VIII. Compatibility And Closeout Are Required
+
+Prefer additive changes and established project patterns. Breaking API, schema, workflow, or data
+contract changes require explicit approval. Every implementation must update affected docs plus
+`docs/handoff.md`, `docs/roadmap.md`, and `docs/next-spec-prompt.md` before being reported complete.
+
+## AI Model Policy
+
+The default model strategy is:
+
+- a stronger reasoning/generation model for study plans, study-route recalculation, and high-quality
+  question generation;
+- a cheaper model for classification, tags, normalization, extraction assistance, and simple
+  explanations when quality is sufficient;
+- a dedicated embedding model for vector search;
+- schema validation, prompt/response/version/cost logs, and fallback handling for every AI call.
+
+Fine-tuning may be evaluated later only after the product has reviewed, licensed, high-quality
+examples and clear evidence that RAG plus prompting is insufficient.
 
 ## Governance
 
-Changes to this constitution must explain why the process changed and what templates, rules, or skills
-must be updated to stay aligned.
+Changes to this constitution must explain why the process or architecture changed and what docs,
+templates, rules, skills, specs, or operational notes must be updated to stay aligned.
 

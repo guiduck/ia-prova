@@ -1,0 +1,345 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - complementary [ref=f2e3]:
+      - generic [ref=f2e4]:
+        - link "IA Prova" [ref=f2e5] [cursor=pointer]:
+          - /url: /plans
+          - generic [ref=f2e6]: IA
+          - generic [ref=f2e7]: IA Prova Lab
+        - button "Recolher menu" [ref=f2e8] [cursor=pointer]: <
+      - navigation "Navegacao do laboratorio" [ref=f2e9]:
+        - link "Plano de Estudos" [ref=f2e10] [cursor=pointer]:
+          - /url: /plans
+          - generic [ref=f2e11]: ✦
+        - link "Cadernos de Estudo" [ref=f2e13] [cursor=pointer]:
+          - /url: /cadernos
+          - generic [ref=f2e14]: ▤
+        - link "Simulados" [ref=f2e16] [cursor=pointer]:
+          - /url: /simulados
+          - generic [ref=f2e17]: ◫
+        - link "Admin" [ref=f2e19] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f2e20]: ◇
+      - generic [ref=f2e22]:
+        - generic [ref=f2e23]: A
+        - generic [ref=f2e24]:
+          - strong [ref=f2e25]: admin@ia-prova.local
+          - generic [ref=f2e26]: Operador do lab
+    - main [ref=f2e305]:
+      - generic [ref=f2e306]: Laboratorio de IA
+      - heading "Testes de planos de estudo" [level=1] [ref=f2e307]
+      - paragraph [ref=f2e308]: Esta tela valida contexto, grade e ordem didatica das geracoes. Ela nao representa a experiencia final do aluno.
+      - generic [ref=f2e309]:
+        - link "Ver cadernos" [ref=f2e310] [cursor=pointer]:
+          - /url: /cadernos
+        - link "Ver simulados" [ref=f2e311] [cursor=pointer]:
+          - /url: /simulados
+      - generic [ref=f2e312]:
+        - generic [ref=f2e314]:
+          - generic [ref=f2e315]: Novo teste
+          - heading "Monte uma rotina ate a prova" [level=2] [ref=f2e316]
+          - paragraph [ref=f2e317]: O laboratorio usa concursos, disponibilidade e data alvo para avaliar a grade produzida pelo modelo.
+        - generic [ref=f2e318]:
+          - generic [ref=f2e319]:
+            - group "Prioridade 1" [ref=f2e320]:
+              - generic [ref=f2e322]: Concurso
+              - combobox "Concurso" [ref=f2e323]: INSS
+              - generic [ref=f2e324]: Banca
+              - generic [ref=f2e325]:
+                - combobox "Banca" [ref=f2e326]
+                - button "Buscar banca do concurso da prioridade 1" [ref=f2e327] [cursor=pointer]:
+                  - generic [ref=f2e328]: ↻
+              - generic [ref=f2e329]: "Busca: deep search pendente"
+            - group "Prioridade 2" [ref=f2e330]:
+              - generic [ref=f2e332]: Concurso
+              - combobox "Concurso" [ref=f2e333]
+              - generic [ref=f2e334]: Banca
+              - generic [ref=f2e335]:
+                - combobox "Banca" [ref=f2e336]
+                - button "Buscar banca do concurso da prioridade 2" [ref=f2e337] [cursor=pointer]:
+                  - generic [ref=f2e338]: ↻
+            - group "Prioridade 3" [ref=f2e339]:
+              - generic [ref=f2e341]: Concurso
+              - combobox "Concurso" [ref=f2e342]
+              - generic [ref=f2e343]: Banca
+              - generic [ref=f2e344]:
+                - combobox "Banca" [ref=f2e345]
+                - button "Buscar banca do concurso da prioridade 3" [ref=f2e346] [cursor=pointer]:
+                  - generic [ref=f2e347]: ↻
+          - group "Dias disponiveis" [ref=f2e348]:
+            - generic [ref=f2e350]:
+              - generic [ref=f2e351] [cursor=pointer]:
+                - checkbox "Seg" [checked] [ref=f2e352]
+                - generic [ref=f2e353]: Seg
+              - generic [ref=f2e354] [cursor=pointer]:
+                - checkbox "Ter" [checked] [ref=f2e355]
+                - generic [ref=f2e356]: Ter
+              - generic [ref=f2e357] [cursor=pointer]:
+                - checkbox "Qua" [checked] [ref=f2e358]
+                - generic [ref=f2e359]: Qua
+              - generic [ref=f2e360] [cursor=pointer]:
+                - checkbox "Qui" [checked] [ref=f2e361]
+                - generic [ref=f2e362]: Qui
+              - generic [ref=f2e363] [cursor=pointer]:
+                - checkbox "Sex" [checked] [ref=f2e364]
+                - generic [ref=f2e365]: Sex
+              - generic [ref=f2e366] [cursor=pointer]:
+                - checkbox "Sab" [ref=f2e367]
+                - generic [ref=f2e368]: Sab
+              - generic [ref=f2e369] [cursor=pointer]:
+                - checkbox "Dom" [ref=f2e370]
+                - generic [ref=f2e371]: Dom
+          - generic [ref=f2e372]:
+            - generic [ref=f2e373]:
+              - text: Horas por dia
+              - spinbutton "Horas por dia" [ref=f2e374]: "2"
+            - generic [ref=f2e375]:
+              - text: Data da prova
+              - textbox "Data da prova" [ref=f2e376]
+          - generic [ref=f2e377]:
+            - text: Pontos fracos
+            - textbox "Pontos fracos" [ref=f2e378]:
+              - /placeholder: "Ex.: interpretacao de texto, seguranca da informacao"
+          - generic [ref=f2e379]:
+            - text: Conte para a IA o que voce precisa
+            - textbox "Conte para a IA o que voce precisa" [ref=f2e380]: Quero uma ordem didatica, com teoria antes das questoes, revisoes e prioridade para os assuntos mais cobrados.
+          - button "Gerar plano detalhado" [ref=f2e382] [cursor=pointer]
+      - generic [ref=f2e383]:
+        - article [ref=f2e384]:
+          - generic [ref=f2e385]:
+            - generic [ref=f2e386]: ready
+            - generic [ref=f2e387]: 6 materias
+            - generic [ref=f2e388]: modelo real
+          - heading "Plano didático para PETROBRAS e INSS — Sistemas Operacionais" [level=2] [ref=f2e389]
+          - paragraph [ref=f2e390]: Ciclo inicial de 32 horas para TI - Sistemas Operacionais, organizado em quatro semanas de 8 horas. A sequência parte de fundamentos, avança para processos, prioriza memória virtual e paginação pela maior incidência no corpus, e encerra com E/S, UNIX/cron, simulado e caderno de erros. O foco empírico de incidência é PETROBRAS/CESGRANRIO; CEBRASPE e INSS devem receber ajuste após a conferência dos editais específicos.
+          - link "Abrir plano" [ref=f2e391] [cursor=pointer]:
+            - /url: /plans/9a16b6e2-36b4-425d-92e7-e41d3a9fa45f
+          - list [ref=f2e392]:
+            - listitem [ref=f2e393]:
+              - strong [ref=f2e394]: "TI - Sistemas Operacionais :: Fundamentos, arquitetura e chamadas de sistema"
+              - text: "- Há questões recuperadas sobre arquitetura em camadas e system calls; o tema estrutura a compreensão dos demais serviços do sistema operacional."
+              - generic [ref=f2e395]: É a base conceitual para processos, memória e entrada/saída.
+            - listitem [ref=f2e396]:
+              - strong [ref=f2e397]: "TI - Sistemas Operacionais :: Processos, threads, concorrência e multiprocessamento"
+              - text: "- O corpus traz questões sobre threads, multitarefa e comparação entre processador de um núcleo e dual core."
+              - generic [ref=f2e398]: Requer os fundamentos de kernel e serviços do sistema operacional.
+            - listitem [ref=f2e399]:
+              - strong [ref=f2e400]: "TI - Sistemas Operacionais :: Gerência de memória, paginação e memória virtual"
+              - text: "- É o subtema com maior incidência no corpus recuperado, abrangendo gerência de memória, paginação, memória virtual, falta de página e substituição."
+              - generic [ref=f2e401]: Depende dos fundamentos de memória e deve anteceder a bateria integrada.
+            - listitem [ref=f2e402]:
+              - strong [ref=f2e403]: "TI - Sistemas Operacionais :: Entrada e saída, drivers e spooling"
+              - text: "- Há questões específicas sobre device drivers e spooling em provas PETROBRAS/CESGRANRIO."
+              - generic [ref=f2e404]: Requer noções de kernel e de comunicação entre software e hardware.
+            - listitem [ref=f2e405]:
+              - strong [ref=f2e406]: "TI - Sistemas Operacionais :: UNIX, shell scripts e agendamento com cron"
+              - text: "- O corpus inclui questões sobre scripts shell no UNIX e expressão cron, conteúdos objetivos e favoráveis à consolidação por prática."
+              - generic [ref=f2e407]: Recomendado após fundamentos e processos; integra comandos e execução de tarefas no sistema.
+            - listitem [ref=f2e408]:
+              - strong [ref=f2e409]: "TI - Sistemas Operacionais :: Questões CESGRANRIO e revisão integrada"
+              - text: "- Consolida conteúdos recorrentes da PETROBRAS/CESGRANRIO, treina interpretação de assertivas e produz diagnóstico para revisões posteriores."
+              - generic [ref=f2e410]: Depende da conclusão dos subtemas anteriores e utiliza o caderno de erros para orientar o próximo ciclo.
+        - article [ref=f2e411]:
+          - generic [ref=f2e412]:
+            - generic [ref=f2e413]: draft
+            - generic [ref=f2e414]: 7 materias
+            - generic [ref=f2e415]: modelo real
+          - heading "Plano Didático de Concursos — PETROBRAS e INSS | Ciclo Inicial de Sistemas Operacionais" [level=2] [ref=f2e416]
+          - paragraph [ref=f2e417]: Plano didático inicial de 18 horas para TI - Sistemas Operacionais, priorizado pela incidência recuperada de PETROBRAS/CESGRANRIO. A sequência parte da teoria fundamental, avança para processos e memória virtual — os pontos mais recorrentes — e só então amplia para E/S e Unix/Linux. Inclui revisões ativas, questões após cada fundamento e um diagnóstico cumulativo. Para INSS/CEBRASPE, o plano deve ser complementado com o conteúdo do edital e dados de incidência específicos.
+          - link "Abrir plano" [ref=f2e418] [cursor=pointer]:
+            - /url: /plans/7b940b9d-6be4-42fc-9a02-f4797c72465d
+          - list [ref=f2e419]:
+            - listitem [ref=f2e420]:
+              - strong [ref=f2e421]: "TI - Sistemas Operacionais :: Arquitetura, núcleo e chamadas de sistema"
+              - text: "- O corpus PETROBRAS/CESGRANRIO traz questões diretas sobre arquitetura em camadas e system calls; é o alicerce didático do ciclo."
+              - generic [ref=f2e422]: Base conceitual para processos, E/S e demais serviços do sistema operacional.
+            - listitem [ref=f2e423]:
+              - strong [ref=f2e424]: "TI - Sistemas Operacionais :: Processos, threads e escalonamento"
+              - text: "- Há recorrência no corpus sobre threads, multitarefa e comparação entre processadores de um e dois núcleos."
+              - generic [ref=f2e425]: Estudar após arquitetura e chamadas de sistema; antecede memória virtual.
+            - listitem [ref=f2e426]:
+              - strong [ref=f2e427]: "TI - Sistemas Operacionais :: Gerência de memória e memória virtual"
+              - text: "- Gerência de memória e memória virtual aparecem de forma recorrente no corpus PETROBRAS/CESGRANRIO."
+              - generic [ref=f2e428]: Depende de noções de processos e recursos computacionais; antecede paginação detalhada.
+            - listitem [ref=f2e429]:
+              - strong [ref=f2e430]: "TI - Sistemas Operacionais :: Paginação e substituição de páginas"
+              - text: "- O corpus reúne itens específicos sobre tabelas de páginas, faltas de página e substituição, indicando alta relevância."
+              - generic [ref=f2e431]: Aprofundamento natural de memória virtual; estudar após seus fundamentos.
+            - listitem [ref=f2e432]:
+              - strong [ref=f2e433]: "TI - Sistemas Operacionais :: Entrada e saída: drivers, controladores e spooling"
+              - text: "- Device drivers e spooling foram cobrados em questões PETROBRAS/CESGRANRIO recuperadas."
+              - generic [ref=f2e434]: Recomendado após arquitetura do núcleo e seus serviços.
+            - listitem [ref=f2e435]:
+              - strong [ref=f2e436]: "TI - Sistemas Operacionais :: Unix/Linux: shell scripts e cron"
+              - text: "- O corpus contém cobrança prática de cron e de recursos de shell scripts em UNIX."
+              - generic [ref=f2e437]: Recomendado após processos e noções de ambiente Unix/Linux.
+            - listitem [ref=f2e438]:
+              - strong [ref=f2e439]: "TI - Sistemas Operacionais :: Revisão integrada e questões CESGRANRIO"
+              - text: "- Atende ao pedido de revisões e questões posteriores à teoria, transformando erros em prioridades de reestudo."
+              - generic [ref=f2e440]: Consolida todos os subtopicos anteriores e deve gerar caderno de erros para as revisões seguintes.
+        - article [ref=f2e441]:
+          - generic [ref=f2e442]:
+            - generic [ref=f2e443]: draft
+            - generic [ref=f2e444]: 7 materias
+            - generic [ref=f2e445]: modelo real
+          - heading "Plano didático PETROBRAS e INSS — Sistemas Operacionais com foco CESGRANRIO/CEBRASPE" [level=2] [ref=f2e446]
+          - paragraph [ref=f2e447]: "Plano inicial de 8 horas semanais, distribuídas em quatro sessões de 120 minutos nos dias disponíveis. A ordem é didática: fundamentos → processos/threads → memória virtual → revisão e questões. A prioridade foi dada a Sistemas Operacionais, pois o corpus recuperado mostra incidência direta de 12 questões PETROBRAS/CESGRANRIO, especialmente sobre memória, processos, E/S, Unix e arquitetura. Repita o ciclo, intercalando revisões em 7, 21 e 45 dias e ampliando o caderno de erros até o prazo."
+          - link "Abrir plano" [ref=f2e448] [cursor=pointer]:
+            - /url: /plans/cf52424e-9720-4701-82e5-3296d01d5069
+          - list [ref=f2e449]:
+            - listitem [ref=f2e450]:
+              - strong [ref=f2e451]: "TI - Sistemas Operacionais :: Fundamentos, arquitetura em camadas e system calls"
+              - text: "- Há questões recuperadas sobre arquitetura em camadas e system calls em PETROBRAS/CESGRANRIO. É a base didática para processos, memória e E/S."
+              - generic [ref=f2e452]: Base conceitual para os demais tópicos; estudar teoria antes de resolver questões.
+            - listitem [ref=f2e453]:
+              - strong [ref=f2e454]: "TI - Sistemas Operacionais :: Processos, threads, escalonamento e multitarefa"
+              - text: "- O corpus apresenta cobrança de threads, concorrência, multitarefa e comparação entre processadores single core e dual core."
+              - generic [ref=f2e455]: Depende dos fundamentos de kernel, modos de execução e chamadas de sistema.
+            - listitem [ref=f2e456]:
+              - strong [ref=f2e457]: "TI - Sistemas Operacionais :: Gerência de memória, paginação e memória virtual"
+              - text: "- É o subtema com maior concentração observável no corpus: gerência de memória, paginação, falta de página e substituição."
+              - generic [ref=f2e458]: Depende de fundamentos de processos e de endereçamento; revisar em intervalos de 7, 21 e 45 dias.
+            - listitem [ref=f2e459]:
+              - strong [ref=f2e460]: "TI - Sistemas Operacionais :: Entrada e saída, drivers, interrupções e spooling"
+              - text: "- Há questões PETROBRAS/CESGRANRIO específicas sobre device drivers e spooling, com forte potencial de cobrança conceitual."
+              - generic [ref=f2e461]: Recomendado após a visão geral do kernel; pode ser estudado em paralelo à memória após o bloco fundamental.
+            - listitem [ref=f2e462]:
+              - strong [ref=f2e463]: "TI - Sistemas Operacionais :: Unix/Linux: shell scripts e cron"
+              - text: "- O corpus inclui questões sobre shell scripts e agendamento cron, tópicos objetivos e recorrentes em cargos de TI."
+              - generic [ref=f2e464]: Estudar após fundamentos de SO; manter uma folha de comandos e sintaxe.
+            - listitem [ref=f2e465]:
+              - strong [ref=f2e466]: "TI - Sistemas Operacionais :: Questões CESGRANRIO: processos, memória, E/S e Unix"
+              - text: "- A prática posterior à teoria adapta a preparação ao estilo CESGRANRIO e verifica domínio dos temas efetivamente observados em PETROBRAS."
+              - generic [ref=f2e467]: Executar após cada bloco teórico; os erros identificados definem os subtemas da próxima revisão.
+            - listitem [ref=f2e468]:
+              - strong [ref=f2e469]: "TI - Sistemas Operacionais :: Revisão espaçada e caderno de erros"
+              - text: "- O aluno solicitou revisões e relatou dificuldade geral; a revisão ativa reduz esquecimento e transforma erros em prioridades de estudo."
+              - generic [ref=f2e470]: Usar flashcards, mapa de erros e reexecução de questões erradas; agendar revisões em 7, 21 e 45 dias.
+        - article [ref=f2e471]:
+          - generic [ref=f2e472]:
+            - generic [ref=f2e473]: ready
+            - generic [ref=f2e474]: 11 materias
+            - generic [ref=f2e475]: modelo real
+          - heading "Plano Didático Integrado — PETROBRAS e INSS | CESGRANRIO e CEBRASPE" [level=2] [ref=f2e476]
+          - paragraph [ref=f2e477]: Plano inicial de quatro semanas, com 8 horas semanais e sequência didática de teoria, exemplos guiados, questões, correção por caderno de erros, revisão espaçada e simulado. Sistemas Operacionais recebe prioridade máxima por evidência direta de recorrência no corpus PETROBRAS/CESGRANRIO; Português, Previdenciário, Raciocínio Lógico e Informática mantêm uma base aplicável ao INSS e a concursos gerais. Repita o ciclo até 20/01/2027, elevando progressivamente a proporção de questões e simulados conforme os índices de acerto.
+          - link "Abrir plano" [ref=f2e478] [cursor=pointer]:
+            - /url: /plans/6cae68a5-49ce-424d-be1b-343ecde50d62
+          - list [ref=f2e479]:
+            - listitem [ref=f2e480]:
+              - strong [ref=f2e481]: "TI - Sistemas Operacionais :: Processos, threads e arquitetura"
+              - text: "- Maior prioridade por incidência direta no corpus recuperado de PETROBRAS/CESGRANRIO, incluindo arquitetura em camadas, threads e multitarefa."
+              - generic [ref=f2e482]: É a base para memória virtual, E/S e questões integradas de Sistemas Operacionais.
+            - listitem [ref=f2e483]:
+              - strong [ref=f2e484]: "TI - Sistemas Operacionais :: Memória virtual, paginação e substituição de páginas"
+              - text: "- O corpus contém múltiplas questões sobre memória virtual, paginação, falta de página e algoritmos de substituição."
+              - generic [ref=f2e485]: Depende dos fundamentos de processos, endereçamento e gerenciamento de memória.
+            - listitem [ref=f2e486]:
+              - strong [ref=f2e487]: "TI - Sistemas Operacionais :: E/S, drivers, system calls e spooling"
+              - text: "- Há incidência comprovada no corpus sobre drivers, system calls, spooling, shell e cron em PETROBRAS/CESGRANRIO."
+              - generic [ref=f2e488]: Recomenda-se estudar após kernel e arquitetura básica.
+            - listitem [ref=f2e489]:
+              - strong [ref=f2e490]: "TI - Sistemas Operacionais :: Questões CESGRANRIO e revisão por erros"
+              - text: "- Transforma a teoria em desempenho, adapta o estudo ao estilo CESGRANRIO e permite corrigir lacunas identificadas."
+              - generic [ref=f2e491]: Deve usar os erros das três trilhas de Sistemas Operacionais como insumo para revisão.
+            - listitem [ref=f2e492]:
+              - strong [ref=f2e493]: "Língua Portuguesa :: Interpretação e tipologia textual"
+              - text: "- Disciplina transversal, relevante para PETROBRAS, INSS, CESGRANRIO e CEBRASPE; deve ser mantida desde o início."
+              - generic [ref=f2e494]: Precede o estudo gramatical aplicado e apoia a interpretação de enunciados de todas as disciplinas.
+            - listitem [ref=f2e495]:
+              - strong [ref=f2e496]: "Língua Portuguesa :: Gramática, concordância e regência"
+              - text: "- Complementa a compreensão textual e costuma diferenciar candidatos em itens objetivos e de julgamento."
+              - generic [ref=f2e497]: Aprofunda conteúdos de interpretação e deve ser praticada em contexto de texto.
+            - listitem [ref=f2e498]:
+              - strong [ref=f2e499]: "Direito Previdenciário :: Segurados, filiação e qualidade de segurado"
+              - text: "- Base estruturante para a preparação voltada ao INSS; prioridade provisória até confirmação do edital e cargo."
+              - generic [ref=f2e500]: Segurados, filiação e qualidade de segurado devem ser consolidados antes dos benefícios.
+            - listitem [ref=f2e501]:
+              - strong [ref=f2e502]: "Direito Previdenciário :: Benefícios do RGPS"
+              - text: "- Conteúdo nuclear para trilhas do INSS e adequado para aprofundamento após a base do RGPS."
+              - generic [ref=f2e503]: Depende dos conceitos de segurados, dependentes e qualidade de segurado.
+            - listitem [ref=f2e504]:
+              - strong [ref=f2e505]: "Raciocínio Lógico :: Proposições, conectivos e negações"
+              - text: "- Disciplina de base útil para concursos gerais e para treinar rigor na leitura de itens CEBRASPE."
+              - generic [ref=f2e506]: Pode ser estudado em paralelo; utilizar revisão frequente de equivalências e negações.
+            - listitem [ref=f2e507]:
+              - strong [ref=f2e508]: "Informática :: Sistemas operacionais, arquivos e segurança"
+              - text: "- Reforça conhecimentos de informática para INSS e cria vocabulário comum para a trilha técnica de PETROBRAS."
+              - generic [ref=f2e509]: Pode avançar em paralelo a Sistemas Operacionais, comparando conceitos gerais com os tópicos técnicos estudados.
+            - listitem [ref=f2e510]:
+              - strong [ref=f2e511]: "Revisão Integrada :: Ciclo inicial e caderno de erros"
+              - text: "- Atende ao pedido de revisões, consolida a teoria antes de novo volume de questões e orienta o replanejamento por desempenho."
+              - generic [ref=f2e512]: É alimentada pelos erros de todas as disciplinas e deve ocorrer semanalmente.
+        - article [ref=f2e513]:
+          - generic [ref=f2e514]:
+            - generic [ref=f2e515]: ready
+            - generic [ref=f2e516]: 2 materias
+            - generic [ref=f2e517]: mock
+          - heading "Plano INSS" [level=2] [ref=f2e518]
+          - paragraph [ref=f2e519]: Plano mockado para validar ordem didatica, banca Cebraspe, agenda e persistencia.
+          - link "Abrir plano" [ref=f2e520] [cursor=pointer]:
+            - /url: /plans/b957e13e-676c-4bef-bd18-c4e2a16fe512
+          - list [ref=f2e521]:
+            - listitem [ref=f2e522]:
+              - strong [ref=f2e523]: Direito Constitucional
+              - text: "- Base para compreender principios e estrutura do Estado."
+              - generic [ref=f2e524]: Vem antes de Direito Administrativo por ser fundamento acumulativo.
+            - listitem [ref=f2e525]:
+              - strong [ref=f2e526]: Direito Administrativo
+              - text: "- Depende de principios constitucionais e tem alta incidencia em concursos."
+              - generic [ref=f2e527]: Depois de Constitucional.
+        - article [ref=f2e528]:
+          - generic [ref=f2e529]:
+            - generic [ref=f2e530]: ready
+            - generic [ref=f2e531]: 2 materias
+            - generic [ref=f2e532]: mock
+          - heading "Plano INSS" [level=2] [ref=f2e533]
+          - paragraph [ref=f2e534]: Plano mockado para validar ordem didatica, banca Cebraspe, agenda e persistencia.
+          - link "Abrir plano" [ref=f2e535] [cursor=pointer]:
+            - /url: /plans/81780b66-9542-4602-9528-2d8a54af5f13
+          - list [ref=f2e536]:
+            - listitem [ref=f2e537]:
+              - strong [ref=f2e538]: Direito Constitucional
+              - text: "- Base para compreender principios e estrutura do Estado."
+              - generic [ref=f2e539]: Vem antes de Direito Administrativo por ser fundamento acumulativo.
+            - listitem [ref=f2e540]:
+              - strong [ref=f2e541]: Direito Administrativo
+              - text: "- Depende de principios constitucionais e tem alta incidencia em concursos."
+              - generic [ref=f2e542]: Depois de Constitucional.
+        - article [ref=f2e543]:
+          - generic [ref=f2e544]:
+            - generic [ref=f2e545]: ready
+            - generic [ref=f2e546]: 2 materias
+            - generic [ref=f2e547]: mock
+          - heading "Plano INSS" [level=2] [ref=f2e548]
+          - paragraph [ref=f2e549]: Plano mockado para validar ordem didatica, banca Cebraspe, agenda e persistencia.
+          - link "Abrir plano" [ref=f2e550] [cursor=pointer]:
+            - /url: /plans/b8e5ce95-5e0f-4dee-ad4b-ed17ded808e8
+          - list [ref=f2e551]:
+            - listitem [ref=f2e552]:
+              - strong [ref=f2e553]: Direito Constitucional
+              - text: "- Base para compreender principios e estrutura do Estado."
+              - generic [ref=f2e554]: Vem antes de Direito Administrativo por ser fundamento acumulativo.
+            - listitem [ref=f2e555]:
+              - strong [ref=f2e556]: Direito Administrativo
+              - text: "- Depende de principios constitucionais e tem alta incidencia em concursos."
+              - generic [ref=f2e557]: Depois de Constitucional.
+        - article [ref=f2e558]:
+          - generic [ref=f2e559]:
+            - generic [ref=f2e560]: ready
+            - generic [ref=f2e561]: 2 materias
+            - generic [ref=f2e562]: mock
+          - heading "Plano INSS" [level=2] [ref=f2e563]
+          - paragraph [ref=f2e564]: Plano mockado para validar ordem didatica, agenda e persistencia.
+          - link "Abrir plano" [ref=f2e565] [cursor=pointer]:
+            - /url: /plans/cf5e4f38-7642-4d16-bf40-e86860f5f249
+          - list [ref=f2e566]:
+            - listitem [ref=f2e567]:
+              - strong [ref=f2e568]: Direito Constitucional
+              - text: "- Base para compreender principios e estrutura do Estado."
+              - generic [ref=f2e569]: Vem antes de Direito Administrativo por ser fundamento acumulativo.
+            - listitem [ref=f2e570]:
+              - strong [ref=f2e571]: Direito Administrativo
+              - text: "- Depende de principios constitucionais e tem alta incidencia em concursos."
+              - generic [ref=f2e572]: Depois de Constitucional.
+  - button "Open Next.js Dev Tools" [ref=f2e300] [cursor=pointer]
+  - alert [ref=f2e304]

@@ -1,0 +1,958 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum QuestionOriginType {
+  imported
+  ai_generated
+  human_authored
+  curated
+}
+
+enum QuestionAvailabilityStatus {
+  draft
+  needs_review
+  approved
+  blocked
+  retired
+  deleted
+}
+
+enum ImportJobStatus {
+  pending
+  running
+  completed
+  failed
+  paused
+  cancelled
+}
+
+enum SourceType {
+  official_public
+  licensed_partner
+  user_export
+  authored
+  ai_generated
+}
+
+enum LicenseStatus {
+  permitted
+  pending_review
+  blocked
+}
+
+enum AssetStorageKind {
+  postgres_bytea
+  filesystem
+  object_storage
+}
+
+enum AssetAssociationStatus {
+  confirmed
+  candidate
+  rejected
+}
+
+enum RagUseCase {
+  lab_search
+  explanation
+  generate_question
+  study_plan
+  classification
+}
+
+enum AiGenerationStatus {
+  pending
+  succeeded
+  failed
+  validation_failed
+}
+
+enum GeneratedQuestionQualityState {
+  evaluating
+  promoted
+  retired
+  blocked
+}
+
+enum QuestionFeedbackVote {
+  positive
+  negative
+}
+
+enum QuestionFacetKind {
+  materia
+  cargo
+  ano
+  concurso
+  banca
+  status
+}
+
+enum StudyArtifactStatus {
+  draft
+  generating
+  ready
+  failed
+  archived
+}
+
+enum StudyPlanSubjectStatus {
+  pending
+  in_progress
+  completed
+  skipped
+}
+
+enum StudyNotebookAttemptStatus {
+  active
+  completed
+  abandoned
+}
+
+enum SubjectDependencyRelationType {
+  prerequisite
+  recommended_before
+  same_track
+}
+
+enum SubjectDependencySource {
+  curated
+  ai_inferred
+  imported
+}
+
+enum StudyGenerationSource {
+  existing
+  generated
+  mixed
+}
+
+enum SimulationAttemptStatus {
+  not_started
+  in_progress
+  completed
+  abandoned
+}
+
+model ExamScope {
+  id         String   @id @default(uuid()) @db.Uuid
+  concurso   String?
+  cargo      String?
+  banca      String?
+  editalAno  Int?     @map("edital_ano")
+  sourceText String?  @map("source_text")
+  metadata   Json?    @db.JsonB
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  subjects         Subject[]
+  corpusSnapshots  CorpusSnapshot[]
+  ragRetrievals    RagRetrieval[]
+  userTargetScopes UserTargetScope[]
+
+  @@index([banca])
+  @@index([concurso])
+  @@map("exam_scopes")
+}
+
+model Subject {
+  id          String   @id @default(uuid()) @db.Uuid
+  examScopeId String?  @map("exam_scope_id") @db.Uuid
+  name        String
+  sourceText  String?  @map("source_text")
+  orderIndex  Int?     @map("order_index")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  examScope         ExamScope?         @relation(fields: [examScopeId], references: [id], onDelete: SetNull)
+  topics            Topic[]
+  studyPlanSubjects StudyPlanSubject[]
+
+  @@index([examScopeId])
+  @@index([name])
+  @@map("subjects")
+}
+
+model Topic {
+  id            String   @id @default(uuid()) @db.Uuid
+  subjectId     String?  @map("subject_id") @db.Uuid
+  parentTopicId String?  @map("parent_topic_id") @db.Uuid
+  name          String
+  sourceText    String?  @map("source_text")
+  orderIndex    Int?     @map("order_index")
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  subject           Subject?           @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  parentTopic       Topic?             @relation("TopicTree", fields: [parentTopicId], references: [id], onDelete: SetNull)
+  childTopics       Topic[]            @relation("TopicTree")
+  studyPlanSubjects StudyPlanSubject[]
+
+  @@index([subjectId])
+  @@index([parentTopicId])
+  @@index([name])
+  @@map("topics")
+}
+
+model UserTargetScope {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id")
+  examScopeId String   @map("exam_scope_id") @db.Uuid
+  priority    Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  examScope ExamScope @relation(fields: [examScopeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, examScopeId])
+  @@index([userId])
+  @@map("user_target_scopes")
+}
+
+model LeadInterest {
+  id                String    @id @default(uuid()) @db.Uuid
+  name              String
+  email             String
+  targetConcurso    String    @map("target_concurso")
+  notes             String?
+  sourcePath        String?   @map("source_path")
+  consentAcceptedAt DateTime? @map("consent_accepted_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+
+  @@index([email])
+  @@index([createdAt])
+  @@map("lead_interests")
+}
+
+model Question {
+  id                 String                     @id @default(uuid()) @db.Uuid
+  originType         QuestionOriginType         @map("origin_type")
+  availabilityStatus QuestionAvailabilityStatus @default(draft) @map("availability_status")
+  type               String?
+  statement          String
+  statementHtml      String?                    @map("statement_html")
+  options            Json?                      @db.JsonB
+  answer             Json?                      @db.JsonB
+  explanationStatus  String?                    @map("explanation_status")
+  banca              String?
+  orgao              String?
+  cargo              String?
+  concurso           String?
+  areaEspecialidade  String?                    @map("area_especialidade")
+  ano                Int?
+  materiaAssunto     String?                    @map("materia_assunto")
+  sourceName         String?                    @map("source_name")
+  sourceUrl          String?                    @map("source_url")
+  sourceQuestionId   String?                    @map("source_question_id")
+  sourceFilePath     String?                    @map("source_file_path")
+  sourceFileName     String?                    @map("source_file_name")
+  pageNumber         Int?                       @map("page_number")
+  localNumber        Int?                       @map("local_number")
+  sourceNumber       Int?                       @map("source_number")
+  normalizedHash     String                     @map("normalized_hash")
+  sourceIdentityHash String?                    @map("source_identity_hash")
+  parseWarnings      Json?                      @map("parse_warnings") @db.JsonB
+  rawPayload         Json?                      @map("raw_payload") @db.JsonB
+  createdAt          DateTime                   @default(now()) @map("created_at")
+  updatedAt          DateTime                   @updatedAt @map("updated_at")
+
+  importFileLinks          QuestionImportFileQuestion[]
+  assetAssociations        QuestionAssetAssociation[]
+  embeddings               QuestionEmbedding[]
+  explanations             QuestionExplanation[]
+  generatedMetadata        GeneratedQuestionMetadata?
+  generatedFeedback        GeneratedQuestionFeedback[]
+  userQuestionStates       UserQuestionState[]
+  studyNotebookQuestions   StudyNotebookQuestion[]
+  studyNotebookAnswers     StudyNotebookAnswer[]
+  simulationQuestions      SimulationQuestion[]
+  simulationAttemptAnswers SimulationAttemptAnswer[]
+  searchValues             QuestionSearchValue[]
+
+  @@unique([sourceName, sourceQuestionId])
+  @@index([availabilityStatus])
+  @@index([originType])
+  @@index([availabilityStatus, originType])
+  @@index([availabilityStatus, banca])
+  @@index([availabilityStatus, concurso])
+  @@index([normalizedHash])
+  @@index([sourceIdentityHash])
+  @@index([banca, ano])
+  @@index([ano])
+  @@index([updatedAt])
+  @@map("questions")
+}
+
+model QuestionFilterFacet {
+  id        String            @id @default(uuid()) @db.Uuid
+  kind      QuestionFacetKind
+  value     String
+  count     Int               @map("question_count")
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+
+  @@unique([kind, value])
+  @@index([kind, count])
+  @@map("question_filter_facets")
+}
+
+model QuestionSearchValue {
+  id                  String   @id @default(uuid()) @db.Uuid
+  questionId          String   @map("question_id") @db.Uuid
+  sourceField         String   @map("source_field")
+  rawValue            String   @map("raw_value")
+  normalizedValue     String   @map("normalized_value")
+  normalizedValueHash String   @map("normalized_value_hash")
+  tokens              String[]
+  aliases             Json?    @db.JsonB
+  sourcePriority      Int      @default(0) @map("source_priority")
+  officialEvidence    Json?    @map("official_evidence") @db.JsonB
+  evidence            Json?    @db.JsonB
+  helperVersion       String   @map("helper_version")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, sourceField, normalizedValueHash, helperVersion])
+  @@index([questionId])
+  @@index([sourceField, helperVersion])
+  @@index([normalizedValueHash])
+  @@index([helperVersion, sourcePriority])
+  @@map("question_search_values")
+}
+model QuestionImportJob {
+  id             String          @id @default(uuid()) @db.Uuid
+  status         ImportJobStatus @default(pending)
+  sourceName     String          @map("source_name")
+  sourceUrl      String?         @map("source_url")
+  sourceType     SourceType      @map("source_type")
+  licenseStatus  LicenseStatus   @map("license_status")
+  inputPath      String?         @map("input_path")
+  operatorUserId String?         @map("operator_user_id")
+  notes          String?
+  progressCursor Json?           @map("progress_cursor") @db.JsonB
+  totalFiles     Int             @default(0) @map("total_files")
+  processedFiles Int             @default(0) @map("processed_files")
+  insertedCount  Int             @default(0) @map("inserted_count")
+  updatedCount   Int             @default(0) @map("updated_count")
+  duplicateCount Int             @default(0) @map("duplicate_count")
+  reviewCount    Int             @default(0) @map("review_count")
+  rejectedCount  Int             @default(0) @map("rejected_count")
+  imageCount     Int             @default(0) @map("image_count")
+  lastError      String?         @map("last_error")
+  startedAt      DateTime?       @map("started_at")
+  completedAt    DateTime?       @map("completed_at")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  files QuestionImportFile[]
+
+  @@index([status])
+  @@map("question_import_jobs")
+}
+
+model QuestionImportFile {
+  id             String         @id @default(uuid()) @db.Uuid
+  importJobId    String         @map("import_job_id") @db.Uuid
+  filePath       String         @map("file_path")
+  fileName       String         @map("file_name")
+  fileHash       String         @map("file_hash")
+  sourceName     String?        @map("source_name")
+  sourceUrl      String?        @map("source_url")
+  sourceType     SourceType?    @map("source_type")
+  licenseStatus  LicenseStatus? @map("license_status")
+  stats          Json?          @db.JsonB
+  warningCount   Int            @default(0) @map("warning_count")
+  insertedCount  Int            @default(0) @map("inserted_count")
+  updatedCount   Int            @default(0) @map("updated_count")
+  duplicateCount Int            @default(0) @map("duplicate_count")
+  reviewCount    Int            @default(0) @map("review_count")
+  rejectedCount  Int            @default(0) @map("rejected_count")
+  imageCount     Int            @default(0) @map("image_count")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  importJob QuestionImportJob            @relation(fields: [importJobId], references: [id], onDelete: Cascade)
+  questions QuestionImportFileQuestion[]
+
+  @@unique([fileHash])
+  @@index([importJobId])
+  @@map("question_import_files")
+}
+
+model QuestionImportFileQuestion {
+  id           String   @id @default(uuid()) @db.Uuid
+  importFileId String   @map("import_file_id") @db.Uuid
+  questionId   String   @map("question_id") @db.Uuid
+  localNumber  Int?     @map("local_number")
+  sourceNumber Int?     @map("source_number")
+  pageNumber   Int?     @map("page_number")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  importFile QuestionImportFile @relation(fields: [importFileId], references: [id], onDelete: Cascade)
+  question   Question           @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([importFileId, questionId])
+  @@index([questionId])
+  @@map("question_import_file_questions")
+}
+
+model QuestionAsset {
+  id                String           @id @default(uuid()) @db.Uuid
+  storageKind       AssetStorageKind @default(postgres_bytea) @map("storage_kind")
+  data              Bytes?
+  externalUrl       String?          @map("external_url")
+  filesystemPath    String?          @map("filesystem_path")
+  mimeType          String           @map("mime_type")
+  byteSize          Int              @map("byte_size")
+  sha256            String
+  width             Int?
+  height            Int?
+  sourceFilePath    String?          @map("source_file_path")
+  sourceSidecarPath String?          @map("source_sidecar_path")
+  pageNumber        Int?             @map("page_number")
+  metadata          Json?            @db.JsonB
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+
+  associations QuestionAssetAssociation[]
+
+  @@unique([sha256])
+  @@index([storageKind])
+  @@map("question_assets")
+}
+
+model QuestionAssetAssociation {
+  id         String                 @id @default(uuid()) @db.Uuid
+  questionId String                 @map("question_id") @db.Uuid
+  assetId    String                 @map("asset_id") @db.Uuid
+  status     AssetAssociationStatus @default(candidate)
+  pageNumber Int?                   @map("page_number")
+  evidence   Json?                  @db.JsonB
+  reviewedBy String?                @map("reviewed_by")
+  reviewedAt DateTime?              @map("reviewed_at")
+  createdAt  DateTime               @default(now()) @map("created_at")
+  updatedAt  DateTime               @updatedAt @map("updated_at")
+
+  question Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  asset    QuestionAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, assetId])
+  @@index([assetId])
+  @@index([status])
+  @@map("question_asset_associations")
+}
+
+model QuestionEmbedding {
+  id                String                @id @default(uuid()) @db.Uuid
+  questionId        String                @map("question_id") @db.Uuid
+  provider          String
+  model             String
+  dimensions        Int
+  textRecipeVersion String                @map("text_recipe_version")
+  textHash          String                @map("text_hash")
+  text              String
+  vector            Unsupported("vector")
+  createdAt         DateTime              @default(now()) @map("created_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, provider, model, textRecipeVersion, textHash])
+  @@index([questionId])
+  @@map("question_embeddings")
+}
+
+model CorpusSnapshot {
+  id                    String    @id @default(uuid()) @db.Uuid
+  scopeType             String    @map("scope_type")
+  examScopeId           String?   @map("exam_scope_id") @db.Uuid
+  subjectId             String?   @map("subject_id") @db.Uuid
+  topicId               String?   @map("topic_id") @db.Uuid
+  filterHash            String    @map("filter_hash")
+  approvedQuestionCount Int       @map("approved_question_count")
+  latestApprovedAt      DateTime? @map("latest_approved_at")
+  aggregateHash         String    @map("aggregate_hash")
+  embeddingProvider     String    @map("embedding_provider")
+  embeddingModel        String    @map("embedding_model")
+  embeddingDimensions   Int       @map("embedding_dimensions")
+  textRecipeVersion     String    @map("text_recipe_version")
+  sourceLicenseHash     String    @map("source_license_hash")
+  signatureHash         String    @map("signature_hash")
+  createdAt             DateTime  @default(now()) @map("created_at")
+
+  examScope  ExamScope?     @relation(fields: [examScopeId], references: [id], onDelete: SetNull)
+  retrievals RagRetrieval[]
+
+  @@unique([scopeType, filterHash, embeddingProvider, embeddingModel, textRecipeVersion, sourceLicenseHash])
+  @@index([signatureHash])
+  @@map("corpus_snapshots")
+}
+
+model RagRetrieval {
+  id                  String     @id @default(uuid()) @db.Uuid
+  useCase             RagUseCase @map("use_case")
+  normalizedQuery     String?    @map("normalized_query")
+  queryHash           String     @map("query_hash")
+  scopeHash           String     @map("scope_hash")
+  filterHash          String     @map("filter_hash")
+  requestedQuantity   Int?       @map("requested_quantity")
+  corpusSnapshotId    String     @map("corpus_snapshot_id") @db.Uuid
+  corpusSignature     String     @map("corpus_signature")
+  selectedQuestionIds String[]   @map("selected_question_ids")
+  retrievalSettings   Json?      @map("retrieval_settings") @db.JsonB
+  embeddingProvider   String     @map("embedding_provider")
+  embeddingModel      String     @map("embedding_model")
+  examScopeId         String?    @map("exam_scope_id") @db.Uuid
+  createdAt           DateTime   @default(now()) @map("created_at")
+
+  corpusSnapshot     CorpusSnapshot              @relation(fields: [corpusSnapshotId], references: [id], onDelete: Cascade)
+  examScope          ExamScope?                  @relation(fields: [examScopeId], references: [id], onDelete: SetNull)
+  aiLogs             AiGenerationLog[]
+  generatedQuestions GeneratedQuestionMetadata[]
+
+  @@index([useCase, queryHash, scopeHash, filterHash])
+  @@index([corpusSignature])
+  @@map("rag_retrievals")
+}
+
+model AiGenerationLog {
+  id              String             @id @default(uuid()) @db.Uuid
+  purpose         String
+  status          AiGenerationStatus @default(pending)
+  provider        String
+  model           String
+  promptVersion   String             @map("prompt_version")
+  requestSummary  Json?              @map("request_summary") @db.JsonB
+  rawResponse     Json?              @map("raw_response") @db.JsonB
+  validatedOutput Json?              @map("validated_output") @db.JsonB
+  costCents       Int?               @map("cost_cents")
+  latencyMs       Int?               @map("latency_ms")
+  error           String?
+  ragRetrievalId  String?            @map("rag_retrieval_id") @db.Uuid
+  userId          String?            @map("user_id")
+  jobId           String?            @map("job_id")
+  createdAt       DateTime           @default(now()) @map("created_at")
+
+  ragRetrieval         RagRetrieval?         @relation(fields: [ragRetrievalId], references: [id], onDelete: SetNull)
+  studyPlans           StudyPlan[]
+  studyNotebooks       StudyNotebook[]
+  notebookTheoryBlocks NotebookTheoryBlock[]
+  simulations          Simulation[]
+
+  @@index([purpose, status])
+  @@index([ragRetrievalId])
+  @@map("ai_generation_logs")
+}
+
+model QuestionExplanation {
+  id              String   @id @default(uuid()) @db.Uuid
+  questionId      String   @map("question_id") @db.Uuid
+  explanationType String   @map("explanation_type")
+  text            String
+  provider        String?
+  model           String?
+  promptVersion   String?  @map("prompt_version")
+  qualityStatus   String?  @map("quality_status")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@map("question_explanations")
+}
+
+model GeneratedQuestionMetadata {
+  id               String                        @id @default(uuid()) @db.Uuid
+  questionId       String                        @unique @map("question_id") @db.Uuid
+  sourceUserId     String?                       @map("source_user_id")
+  sourceJobId      String?                       @map("source_job_id")
+  promptVersion    String                        @map("prompt_version")
+  promptHash       String                        @map("prompt_hash")
+  contextHash      String                        @map("context_hash")
+  ragRetrievalId   String?                       @map("rag_retrieval_id") @db.Uuid
+  provider         String
+  model            String
+  validationStatus String                        @map("validation_status")
+  similarityStatus String?                       @map("similarity_status")
+  qualityState     GeneratedQuestionQualityState @default(evaluating) @map("quality_state")
+  positiveVotes    Int                           @default(0) @map("positive_votes")
+  negativeVotes    Int                           @default(0) @map("negative_votes")
+  lastEvaluatedAt  DateTime?                     @map("last_evaluated_at")
+  createdAt        DateTime                      @default(now()) @map("created_at")
+  updatedAt        DateTime                      @updatedAt @map("updated_at")
+
+  question     Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  ragRetrieval RagRetrieval? @relation(fields: [ragRetrievalId], references: [id], onDelete: SetNull)
+
+  @@index([qualityState])
+  @@index([ragRetrievalId])
+  @@map("generated_question_metadata")
+}
+
+model GeneratedQuestionFeedback {
+  id         String               @id @default(uuid()) @db.Uuid
+  questionId String               @map("question_id") @db.Uuid
+  userId     String               @map("user_id")
+  exposureId String?              @map("exposure_id")
+  vote       QuestionFeedbackVote
+  reason     String?
+  createdAt  DateTime             @default(now()) @map("created_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, userId, exposureId])
+  @@index([userId])
+  @@map("generated_question_feedback")
+}
+
+model UserQuestionState {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id")
+  questionId      String    @map("question_id") @db.Uuid
+  seenAt          DateTime? @map("seen_at")
+  answeredAt      DateTime? @map("answered_at")
+  correct         Boolean?
+  deliverySource  String?   @map("delivery_source")
+  sourceAttemptId String?   @map("source_attempt_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([questionId])
+  @@index([userId, seenAt])
+  @@index([userId, answeredAt])
+  @@map("user_question_states")
+}
+
+model StudyPlan {
+  id              String              @id @default(uuid()) @db.Uuid
+  userId          String              @map("user_id")
+  title           String
+  summary         String
+  sourcePrompt    String?             @map("source_prompt")
+  targetContests  Json                @map("target_contests") @db.JsonB
+  availability    Json?               @db.JsonB
+  deadline        DateTime?
+  status          StudyArtifactStatus @default(ready)
+  assumptions     Json?               @db.JsonB
+  generationLogId String?             @map("generation_log_id") @db.Uuid
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+  archivedAt      DateTime?           @map("archived_at")
+
+  generationLog AiGenerationLog?        @relation(fields: [generationLogId], references: [id], onDelete: SetNull)
+  subjects      StudyPlanSubject[]
+  scheduleItems StudyPlanScheduleItem[]
+  notebooks     StudyNotebook[]
+
+  @@index([userId, status, updatedAt])
+  @@index([userId, createdAt])
+  @@index([generationLogId])
+  @@map("study_plans")
+}
+
+model StudyPlanSubject {
+  id               String                 @id @default(uuid()) @db.Uuid
+  studyPlanId      String                 @map("study_plan_id") @db.Uuid
+  subjectId        String?                @map("subject_id") @db.Uuid
+  topicId          String?                @map("topic_id") @db.Uuid
+  name             String
+  orderIndex       Int                    @map("order_index")
+  priority         Int                    @default(0)
+  targetScore      Int?                   @map("target_score")
+  reason           String
+  dependencyNotes  String?                @map("dependency_notes")
+  estimatedMinutes Int?                   @map("estimated_minutes")
+  status           StudyPlanSubjectStatus @default(pending)
+  createdAt        DateTime               @default(now()) @map("created_at")
+  updatedAt        DateTime               @updatedAt @map("updated_at")
+  completedAt      DateTime?              @map("completed_at")
+
+  studyPlan     StudyPlan               @relation(fields: [studyPlanId], references: [id], onDelete: Cascade)
+  subject       Subject?                @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  topic         Topic?                  @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  scheduleItems StudyPlanScheduleItem[]
+  notebooks     StudyNotebook[]
+
+  @@unique([studyPlanId, orderIndex])
+  @@index([studyPlanId, status])
+  @@index([subjectId])
+  @@map("study_plan_subjects")
+}
+
+model StudyPlanScheduleItem {
+  id                 String                 @id @default(uuid()) @db.Uuid
+  studyPlanId        String                 @map("study_plan_id") @db.Uuid
+  studyPlanSubjectId String?                @map("study_plan_subject_id") @db.Uuid
+  title              String
+  scheduledFor       DateTime?              @map("scheduled_for")
+  weekday            Int?
+  durationMinutes    Int                    @map("duration_minutes")
+  notes              String?
+  status             StudyPlanSubjectStatus @default(pending)
+  completedAt        DateTime?              @map("completed_at")
+  createdAt          DateTime               @default(now()) @map("created_at")
+  updatedAt          DateTime               @updatedAt @map("updated_at")
+
+  studyPlan        StudyPlan         @relation(fields: [studyPlanId], references: [id], onDelete: Cascade)
+  studyPlanSubject StudyPlanSubject? @relation(fields: [studyPlanSubjectId], references: [id], onDelete: SetNull)
+
+  @@index([studyPlanId, scheduledFor])
+  @@index([studyPlanSubjectId])
+  @@map("study_plan_schedule_items")
+}
+
+model SubjectDependency {
+  id           String                        @id @default(uuid()) @db.Uuid
+  sourceName   String                        @map("source_name")
+  targetName   String                        @map("target_name")
+  relationType SubjectDependencyRelationType @map("relation_type")
+  source       SubjectDependencySource       @default(ai_inferred)
+  confidence   Float                         @default(0.5)
+  reason       String
+  metadata     Json?                         @db.JsonB
+  createdAt    DateTime                      @default(now()) @map("created_at")
+  updatedAt    DateTime                      @updatedAt @map("updated_at")
+
+  @@unique([sourceName, targetName, relationType])
+  @@index([targetName])
+  @@map("subject_dependencies")
+}
+
+model StudyNotebook {
+  id                 String                @id @default(uuid()) @db.Uuid
+  userId             String                @map("user_id")
+  studyPlanId        String?               @map("study_plan_id") @db.Uuid
+  studyPlanSubjectId String?               @map("study_plan_subject_id") @db.Uuid
+  title              String
+  summary            String
+  sourcePrompt       String?               @map("source_prompt")
+  scope              Json                  @db.JsonB
+  status             StudyArtifactStatus   @default(ready)
+  generationSource   StudyGenerationSource @default(mixed) @map("generation_source")
+  generationLogId    String?               @map("generation_log_id") @db.Uuid
+  createdAt          DateTime              @default(now()) @map("created_at")
+  updatedAt          DateTime              @updatedAt @map("updated_at")
+  archivedAt         DateTime?             @map("archived_at")
+
+  studyPlan        StudyPlan?             @relation(fields: [studyPlanId], references: [id], onDelete: SetNull)
+  studyPlanSubject StudyPlanSubject?      @relation(fields: [studyPlanSubjectId], references: [id], onDelete: SetNull)
+  generationLog    AiGenerationLog?       @relation(fields: [generationLogId], references: [id], onDelete: SetNull)
+  sections         StudyNotebookSection[]
+  attempts         StudyNotebookAttempt[]
+
+  @@index([userId, status, updatedAt])
+  @@index([studyPlanId])
+  @@index([generationLogId])
+  @@map("study_notebooks")
+}
+
+model StudyNotebookSection {
+  id               String                 @id @default(uuid()) @db.Uuid
+  studyNotebookId  String                 @map("study_notebook_id") @db.Uuid
+  orderIndex       Int                    @map("order_index")
+  title            String
+  subject          String?
+  topic            String?
+  objective        String
+  dependencyReason String?                @map("dependency_reason")
+  status           StudyPlanSubjectStatus @default(pending)
+  createdAt        DateTime               @default(now()) @map("created_at")
+  updatedAt        DateTime               @updatedAt @map("updated_at")
+
+  studyNotebook StudyNotebook           @relation(fields: [studyNotebookId], references: [id], onDelete: Cascade)
+  theoryBlock   NotebookTheoryBlock?
+  questions     StudyNotebookQuestion[]
+
+  @@unique([studyNotebookId, orderIndex])
+  @@index([studyNotebookId, status])
+  @@map("study_notebook_sections")
+}
+
+model NotebookTheoryBlock {
+  id                     String   @id @default(uuid()) @db.Uuid
+  studyNotebookSectionId String   @unique @map("study_notebook_section_id") @db.Uuid
+  content                String
+  examples               Json?    @db.JsonB
+  promptVersion          String   @map("prompt_version")
+  generationLogId        String?  @map("generation_log_id") @db.Uuid
+  qualityStatus          String?  @map("quality_status")
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  studyNotebookSection StudyNotebookSection @relation(fields: [studyNotebookSectionId], references: [id], onDelete: Cascade)
+  generationLog        AiGenerationLog?     @relation(fields: [generationLogId], references: [id], onDelete: SetNull)
+
+  @@index([generationLogId])
+  @@map("notebook_theory_blocks")
+}
+
+model StudyNotebookQuestion {
+  id                     String                @id @default(uuid()) @db.Uuid
+  studyNotebookSectionId String                @map("study_notebook_section_id") @db.Uuid
+  questionId             String                @map("question_id") @db.Uuid
+  orderIndex             Int                   @map("order_index")
+  source                 StudyGenerationSource @default(existing)
+  reason                 String?
+  difficulty             String?
+  createdAt              DateTime              @default(now()) @map("created_at")
+
+  studyNotebookSection StudyNotebookSection  @relation(fields: [studyNotebookSectionId], references: [id], onDelete: Cascade)
+  question             Question              @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers              StudyNotebookAnswer[]
+
+  @@unique([studyNotebookSectionId, questionId])
+  @@unique([studyNotebookSectionId, orderIndex])
+  @@index([questionId])
+  @@map("study_notebook_questions")
+}
+
+model StudyNotebookAttempt {
+  id              String                     @id @default(uuid()) @db.Uuid
+  studyNotebookId String                     @map("study_notebook_id") @db.Uuid
+  userId          String                     @map("user_id")
+  status          StudyNotebookAttemptStatus @default(active)
+  startedAt       DateTime                   @default(now()) @map("started_at")
+  completedAt     DateTime?                  @map("completed_at")
+  elapsedMs       Int                        @default(0) @map("elapsed_ms")
+  totalQuestions  Int                        @default(0) @map("total_questions")
+  answeredCount   Int                        @default(0) @map("answered_count")
+  correctCount    Int                        @default(0) @map("correct_count")
+  createdAt       DateTime                   @default(now()) @map("created_at")
+  updatedAt       DateTime                   @updatedAt @map("updated_at")
+
+  studyNotebook StudyNotebook         @relation(fields: [studyNotebookId], references: [id], onDelete: Cascade)
+  answers       StudyNotebookAnswer[]
+
+  @@index([userId, status, updatedAt])
+  @@index([studyNotebookId])
+  @@map("study_notebook_attempts")
+}
+
+model StudyNotebookAnswer {
+  id                      String   @id @default(uuid()) @db.Uuid
+  studyNotebookAttemptId  String   @map("study_notebook_attempt_id") @db.Uuid
+  studyNotebookQuestionId String   @map("study_notebook_question_id") @db.Uuid
+  questionId              String   @map("question_id") @db.Uuid
+  userId                  String   @map("user_id")
+  selectedAnswer          Json     @map("selected_answer") @db.JsonB
+  correct                 Boolean
+  elapsedMs               Int      @default(0) @map("elapsed_ms")
+  answeredAt              DateTime @default(now()) @map("answered_at")
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  studyNotebookAttempt  StudyNotebookAttempt  @relation(fields: [studyNotebookAttemptId], references: [id], onDelete: Cascade)
+  studyNotebookQuestion StudyNotebookQuestion @relation(fields: [studyNotebookQuestionId], references: [id], onDelete: Cascade)
+  question              Question              @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([studyNotebookAttemptId, studyNotebookQuestionId])
+  @@index([userId, answeredAt])
+  @@index([questionId])
+  @@map("study_notebook_answers")
+}
+
+model Simulation {
+  id               String                @id @default(uuid()) @db.Uuid
+  userId           String                @map("user_id")
+  title            String
+  scope            Json                  @db.JsonB
+  quantity         Int
+  durationMinutes  Int                   @map("duration_minutes")
+  sourcePrompt     String?               @map("source_prompt")
+  status           StudyArtifactStatus   @default(ready)
+  generationSource StudyGenerationSource @default(mixed) @map("generation_source")
+  generationLogId  String?               @map("generation_log_id") @db.Uuid
+  createdAt        DateTime              @default(now()) @map("created_at")
+  updatedAt        DateTime              @updatedAt @map("updated_at")
+  archivedAt       DateTime?             @map("archived_at")
+
+  generationLog AiGenerationLog?     @relation(fields: [generationLogId], references: [id], onDelete: SetNull)
+  questions     SimulationQuestion[]
+  attempts      SimulationAttempt[]
+
+  @@index([userId, status, updatedAt])
+  @@index([generationLogId])
+  @@map("simulations")
+}
+
+model SimulationQuestion {
+  id           String                @id @default(uuid()) @db.Uuid
+  simulationId String                @map("simulation_id") @db.Uuid
+  questionId   String                @map("question_id") @db.Uuid
+  position     Int
+  source       StudyGenerationSource @default(existing)
+  points       Int                   @default(1)
+  reason       String?
+  createdAt    DateTime              @default(now()) @map("created_at")
+
+  simulation     Simulation                @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  question       Question                  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  attemptAnswers SimulationAttemptAnswer[]
+
+  @@unique([simulationId, questionId])
+  @@unique([simulationId, position])
+  @@index([questionId])
+  @@map("simulation_questions")
+}
+
+model SimulationAttempt {
+  id             String                  @id @default(uuid()) @db.Uuid
+  simulationId   String                  @map("simulation_id") @db.Uuid
+  userId         String                  @map("user_id")
+  status         SimulationAttemptStatus @default(not_started)
+  startedAt      DateTime?               @map("started_at")
+  finishedAt     DateTime?               @map("finished_at")
+  elapsedMs      Int?                    @map("elapsed_ms")
+  correctCount   Int                     @default(0) @map("correct_count")
+  totalQuestions Int                     @map("total_questions")
+  score          Float?
+  finalAnalysis  Json?                   @map("final_analysis") @db.JsonB
+  createdAt      DateTime                @default(now()) @map("created_at")
+  updatedAt      DateTime                @updatedAt @map("updated_at")
+
+  simulation Simulation                @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  answers    SimulationAttemptAnswer[]
+
+  @@index([userId, status, updatedAt])
+  @@index([simulationId])
+  @@map("simulation_attempts")
+}
+
+model SimulationAttemptAnswer {
+  id                   String   @id @default(uuid()) @db.Uuid
+  simulationAttemptId  String   @map("simulation_attempt_id") @db.Uuid
+  simulationQuestionId String   @map("simulation_question_id") @db.Uuid
+  questionId           String   @map("question_id") @db.Uuid
+  userId               String   @map("user_id")
+  selectedAnswer       Json     @map("selected_answer") @db.JsonB
+  correct              Boolean
+  elapsedMs            Int      @default(0) @map("elapsed_ms")
+  answeredAt           DateTime @default(now()) @map("answered_at")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  simulationAttempt  SimulationAttempt  @relation(fields: [simulationAttemptId], references: [id], onDelete: Cascade)
+  simulationQuestion SimulationQuestion @relation(fields: [simulationQuestionId], references: [id], onDelete: Cascade)
+  question           Question           @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([simulationAttemptId, simulationQuestionId])
+  @@index([userId, answeredAt])
+  @@index([questionId])
+  @@map("simulation_attempt_answers")
+}
+

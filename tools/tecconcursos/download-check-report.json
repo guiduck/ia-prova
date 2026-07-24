@@ -1,0 +1,409 @@
+{
+  "checkedAt": "2026-05-28T19:07:38.680Z",
+  "outputDir": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions",
+  "manifestPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\manifest.json",
+  "batchSize": 200,
+  "minPdfBytes": 1024,
+  "configNotebookCount": 658,
+  "manifestNotebookCount": 658,
+  "completedNotebookCount": 652,
+  "incompleteNotebookCount": 6,
+  "missingNotebookCount": 0,
+  "missingRangeCount": 55,
+  "missingQuestionCount": 10689,
+  "smallPdfCount": 0,
+  "unknownTotalCount": 1,
+  "orphanPdfCount": 0,
+  "issues": [
+    {
+      "type": "missing_pdf",
+      "notebook": "História",
+      "range": "1-200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\historia\\historia_00001-00200.pdf",
+      "url": null
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "História",
+      "range": "201-400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\historia\\historia_00201-00400.pdf",
+      "url": null
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "História",
+      "range": "401-600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\historia\\historia_00401-00600.pdf",
+      "url": null
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "História",
+      "range": "601-800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\historia\\historia_00601-00800.pdf",
+      "url": null
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "História",
+      "range": "801-815",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\historia\\historia_00801-00815.pdf",
+      "url": null
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "1-200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_00001-00200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "201-400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_00201-00400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "401-600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_00401-00600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "601-800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_00601-00800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "801-1000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_00801-01000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "1001-1200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_01001-01200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "1201-1400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_01201-01400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "1401-1600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_01401-01600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "1601-1800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_01601-01800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "1801-2000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_01801-02000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "2001-2200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_02001-02200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "2201-2400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_02201-02400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "2401-2600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_02401-02600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "2601-2800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_02601-02800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "2801-3000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_02801-03000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "3001-3200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_03001-03200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "3201-3400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_03201-03400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "3401-3600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_03401-03600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "3601-3800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_03601-03800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "3801-4000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_03801-04000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "4001-4200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_04001-04200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "4201-4400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_04201-04400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "4401-4600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_04401-04600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "4601-4800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_04601-04800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "4801-5000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_04801-05000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "5001-5200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_05001-05200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "5201-5400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_05201-05400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "5401-5600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_05401-05600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "5601-5800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_05601-05800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "5801-6000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_05801-06000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "6001-6200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_06001-06200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "6201-6400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_06201-06400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "6401-6600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_06401-06600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "6601-6800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_06601-06800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "6801-7000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_06801-07000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "7001-7200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_07001-07200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "7201-7400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_07201-07400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "7401-7600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_07401-07600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "7601-7800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_07601-07800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "7801-8000",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_07801-08000.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "8001-8200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_08001-08200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "8201-8400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_08201-08400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "8401-8600",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_08401-08600.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "8601-8800",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_08601-08800.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Legislação Específica dos Tribunais Estaduais",
+      "range": "8801-8997",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\legislacao-especifica-dos-tribunais-estaduais\\legislacao-especifica-dos-tribunais-estaduais_08801-08997.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Direito Educacional - História das LDBs (Lei nº 4.024/1961, nº 5.692/1971 etc.)",
+      "range": "1-86",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\direito-educacional\\historia-das-ldbs-lei-n-4-024-1961-n-5-692-1971-etc\\direito-educacional-historia-das-ldbs-lei-n-4-024-1961-n-5-692-1971-etc_00001-00086.pdf",
+      "url": null
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Direito Sanitário e Saúde - Legislação Aplicada à EBSERH",
+      "range": "1-200",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\direito-sanitario-e-saude\\legislacao-aplicada-a-ebserh\\direito-sanitario-e-saude-legislacao-aplicada-a-ebserh_00001-00200.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Direito Sanitário e Saúde - Legislação Aplicada à EBSERH",
+      "range": "201-400",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\direito-sanitario-e-saude\\legislacao-aplicada-a-ebserh\\direito-sanitario-e-saude-legislacao-aplicada-a-ebserh_00201-00400.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "Direito Sanitário e Saúde - Legislação Aplicada à EBSERH",
+      "range": "401-596",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\direito-sanitario-e-saude\\legislacao-aplicada-a-ebserh\\direito-sanitario-e-saude-legislacao-aplicada-a-ebserh_00401-00596.pdf",
+      "url": "https://www.tecconcursos.com.br/questoes/filtrar"
+    },
+    {
+      "type": "missing_pdf",
+      "notebook": "TI - Redes de Computadores - Outros Assuntos e Questões Variadas de Redes",
+      "range": "1-195",
+      "expectedPath": "C:\\Users\\guilherme\\Downloads\\ia-prova\\data\\questions\\ti-redes-de-computadores\\outros-assuntos-e-questoes-variadas-de-redes\\ti-redes-de-computadores-outros-assuntos-e-questoes-variadas-de-redes_00001-00195.pdf",
+      "url": null
+    },
+    {
+      "type": "unknown_total",
+      "notebook": "Engenharia Ambiental, Florestal e Sanitária - NBR ISO 50001 - Sistema de Gestão de Energia",
+      "url": null
+    }
+  ]
+}

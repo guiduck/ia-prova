@@ -1,0 +1,32 @@
+{
+  "baseUrl": "https://www.tecconcursos.com.br",
+  "folderName": "todos-download",
+  "outputDir": "../../data/tecconcursos",
+  "profileDir": "../../.playwright/tecconcursos-profile",
+  "automationHeadless": true,
+  "keepOpenOnError": false,
+  "continueOnNotebookError": true,
+  "skipNeedsSplit": true,
+  "autoAddSubjectsFromTec": false,
+  "autoSubjectRemoveAnuladas": true,
+  "batchSize": 200,
+  "maxQuestionsPerNotebook": 30000,
+  "delayMs": 1500,
+  "notebooks": [
+    {
+      "name": "Administracao de recursos materiais",
+      "subjectPath": [
+        "Administração de Recursos Materiais"
+      ],
+      "removeAnuladas": true
+    },
+    {
+      "name": "Lingua Portuguesa - Ortografia",
+      "subjectPath": [
+        "Língua Portuguesa (Português)",
+        "Ortografia"
+      ],
+      "removeAnuladas": true
+    }
+  ]
+}

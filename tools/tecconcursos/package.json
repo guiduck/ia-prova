@@ -1,0 +1,30 @@
+{
+  "name": "tecconcursos-downloader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "plan": "node src/download-cadernos.mjs plan",
+    "download": "node src/download-cadernos.mjs download",
+    "check:downloads": "node src/download-cadernos.mjs check",
+    "repair:403": "node src/repair-403-pdfs.mjs",
+    "repair:blocked": "node src/repair-403-pdfs.mjs",
+    "repair:problem": "node src/repair-problem-pdfs.mjs",
+    "repair:empty-print": "node src/repair-empty-print-pdfs.mjs",
+    "extract:pdf": "node src/extract-pdf-questions.mjs",
+    "extract:questions": "node src/extract-pdf-questions.mjs --input ../../data/questions --output ../../data/questions-json --resume --continue-on-error",
+    "extract:questions:force": "node src/extract-pdf-questions.mjs --input ../../data/questions --output ../../data/questions-json --force --continue-on-error",
+    "extract:retry": "node src/extract-pdf-questions.mjs --input ../../data/questions --output ../../data/questions-json --retry-plan --continue-on-error --force",
+    "extract:failed": "node src/extract-pdf-questions.mjs --input ../../data/questions --output ../../data/questions-json --retry-plan --continue-on-error --force",
+    "import:questions": "node src/import-questions-to-db.mjs --input ../../data/questions-json",
+    "import:json": "node src/import-questions-to-db.mjs",
+    "harvest:filters": "node src/harvest-filter-taxonomy.mjs --config filter-harvest.example.json",
+    "audit:filter-matches": "node src/audit-filter-matches.mjs",
+    "simulate:filter-search": "node src/simulate-filter-search.mjs",
+    "evaluate:filter-resolution": "node src/evaluate-filter-resolution.mjs"
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.21.0",
+    "playwright": "^1.57.0"
+  }
+}

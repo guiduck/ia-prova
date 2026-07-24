@@ -20,6 +20,28 @@ alwaysApply: true
   `references/lovable-template/`.
 - If `docs/`, the constitution, and generated spec artifacts disagree, surface the conflict and
   resolve it explicitly before proceeding.
+- In the Next.js app, route/page authentication redirects must be implemented in `middleware.ts`
+  (or the current Next.js equivalent if the framework renames it), not ad hoc inside individual pages.
+- Any potentially large listing must use explicit pagination with total count, current page, page size,
+  and stable ordering. Silent limits are allowed only as internal safety guards, never as the main UX.
+  Admin pages must not run broad scans or aggregations over million-row tables during initial render;
+  use indexed queries, materialized/helper tables, background refresh jobs, and paginated APIs.
+- Frontend routes must keep explicit public/private boundaries. Public routes should be registered in
+  a shared route list; private routes should be registered separately; redirects for auth must remain
+  centralized in middleware.
+- Non-trivial reusable UI components should use PascalCase component folders with `index.tsx`,
+  separated reusable `constants.ts` and `types.ts`, and local `skeleton.tsx`/`error.tsx` surfaces where
+  applicable. Prefer composition patterns and mounted defaults for common app usage.
+- Keep page JSX short by extracting page-specific repeated UI into local `_components` folders. Shared
+  presentation helpers belong in `src/utils/formatters`; shared non-domain validators belong in
+  `src/utils/validators`; business rules belong in `src/domain` or an explicit domain/application
+  boundary.
+- Prefer readable conditional structure: avoid JSX ternaries in touched code when named booleans plus
+  `&&` branches or extracted components are clearer; flatten nested `if` guards into compound
+  conditions when behavior stays equivalent.
+- Application, worker, import, API, and frontend-adjacent logs must go through a shared logger. In
+  development it may use normal console output; in production it must not emit console logs by default
+  and must keep a placeholder boundary for future Datadog/Sentry integration.
 - At the end of every implementation, update all affected documentation plus `docs/handoff.md` and
   `docs/roadmap.md`, and prepare the next Spec Kit `/speckit-specify` prompt in
   `docs/next-spec-prompt.md`. Do this before reporting the implementation as complete.
